@@ -1,0 +1,24 @@
+{
+	"emulators": {
+		"auth": {
+			"port": 9099,
+			"host": "0.0.0.0"
+		},
+		"ui": {
+			"enabled": true,
+			"port": 9100,
+			"host": "0.0.0.0"
+		},
+		"singleProjectMode": true
+	},
+	"auth": {
+		"providers": {
+			"anonymous": true,
+			"emailPassword": true,
+			"googleSignIn": {
+				"oAuthBrandDisplayName": "My App",
+				"supportEmail": "support@myapp.com"
+			}
+		}
+	}
+}
