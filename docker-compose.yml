@@ -1,0 +1,7 @@
+services:
+  firebase-emulators:
+    build:
+      dockerfile: firebase-emulator/Dockerfile
+    ports:
+      - "9099:9099"
+      - "9100:9100"
