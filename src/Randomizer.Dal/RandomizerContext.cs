@@ -1,41 +1,78 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ValueGeneration;
 
 namespace Randomizer.Dal;
 
 public class RandomizerContext(DbContextOptions<RandomizerContext> options) : DbContext(options)
 {
 	public DbSet<Player> Players { get; set; } = null!;
-	public DbSet<PlayerPlaylist> Playlists { get; set; } = null!;
+	public DbSet<Playlist> Playlists { get; set; } = null!;
+	public DbSet<PlaylistSet> PlaylistSets { get; set; } = null!;
+	public DbSet<PlaylistSetPlaylistMapping> PlaylistSetPlaylistMappings { get; set; } = null!;
 	public DbSet<PlaylistTrack> PlaylistTracks { get; set; } = null!;
-	public DbSet<TrackWeight> TrackWeights { get; set; } = null!;
-	public DbSet<PlayerProgress> PlayerProgresses { get; set; } = null!;
-
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
 		modelBuilder.Entity<Player>(c =>
 		{
-			c.HasIndex(x => x.Id).IsClustered(true);
-			c.HasKey(x => x.PlayerId).IsClustered(false);
+			c.Property(x => x.PlayerId).HasValueGenerator<SequentialGuidValueGenerator>();
+			c.HasIndex(x => x.PlayerId).IsClustered(true);
+
+			c.HasOne(x => x.PlaylistSet)
+				.WithOne(x => x.Player)
+				.HasForeignKey<Player>(x => x.PlaylistSetId)
+				.IsRequired();
 		});
-		modelBuilder.Entity<PlayerPlaylist>(c =>
+
+		modelBuilder.Entity<Playlist>(c =>
 		{
-			c.HasIndex(x => x.Id).IsClustered(true);
-			c.HasKey(x => x.PlaylistId).IsClustered(false);
+			c.Property(x => x.PlaylistId).HasValueGenerator<SequentialGuidValueGenerator>();
+			c.HasIndex(x => x.PlaylistId).IsClustered(true);
+
+			c.Property(x => x.PlaylistType).HasConversion<string>().HasMaxLength(50);
+
+			c.Property(x => x.PlaylistName).HasMaxLength(255);
+			c.Property(x => x.RemotePlaylistId).HasMaxLength(100);
 		});
+
 		modelBuilder.Entity<PlaylistTrack>(c =>
 		{
-			c.HasIndex(x => x.Id).IsClustered(true);
-			c.HasKey(x => x.TrackId).IsClustered(false);
+			c.Property(x => x.PlaylistTrackId).HasValueGenerator<SequentialGuidValueGenerator>();
+			c.HasIndex(x => x.PlaylistTrackId).IsClustered(true);
+
+			c.Property(x => x.TrackName).HasMaxLength(255);
+			c.Property(x => x.RemoteTrackId).HasMaxLength(100);
+
+			c.HasOne(x => x.Playlist)
+				.WithMany(x => x.PlaylistTracks)
+				.HasForeignKey(x => x.PlaylistId)
+				.IsRequired();
 		});
-		modelBuilder.Entity<TrackWeight>(c =>
+
+		modelBuilder.Entity<PlaylistSetPlaylistMapping>(c =>
 		{
-			c.HasIndex(x => x.Id).IsClustered(true);
-			c.HasKey(x => x.WeightId).IsClustered(false);
+			c.Property(x => x.PlaylistSetPlaylistMappingId).HasValueGenerator<SequentialGuidValueGenerator>();
+			c.HasIndex(x => x.PlaylistSetPlaylistMappingId).IsClustered(true);
+
+			c.HasOne(x => x.Playlist)
+				.WithMany(x => x.PlaylistSetPlaylistMappings)
+				.HasForeignKey(x => x.PlaylistId)
+				.IsRequired();
+
+			c.HasOne(x => x.PlaylistSet)
+				.WithMany(x => x.PlaylistSetPlaylistMappings)
+				.HasForeignKey(x => x.PlaylistSetId)
+				.IsRequired();
 		});
-		modelBuilder.Entity<PlayerProgress>(c =>
+
+		modelBuilder.Entity<PlaylistSet>(c =>
 		{
-			c.HasIndex(x => x.Id).IsClustered(true);
-			c.HasKey(x => x.PlayerProgressId).IsClustered(false);
+			c.Property(x => x.PlaylistSetId).HasValueGenerator<SequentialGuidValueGenerator>();
+			c.HasIndex(x => x.PlaylistSetId).IsClustered(true);
+
+			c.Property(x => x.Owner).HasMaxLength(100);
+			c.Property(x => x.PlaylistSetName).HasMaxLength(255);
+
+			c.HasIndex(x => x.Owner);
 		});
 	}
 }

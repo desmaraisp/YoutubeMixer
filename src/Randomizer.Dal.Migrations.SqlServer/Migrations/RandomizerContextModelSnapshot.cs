@@ -17,7 +17,7 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.10")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -28,160 +28,172 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("CurrentTrackIndex")
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<int>("OrderingSeed")
+                        .HasColumnType("int");
 
-                    b.Property<string>("PlayerName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                    b.Property<Guid>("PlaylistSetId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("PlayerId");
 
-                    SqlServerKeyBuilderExtensions.IsClustered(b.HasKey("PlayerId"), false);
+                    b.HasIndex("PlayerId");
 
-                    b.HasIndex("Id");
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlayerId"));
 
-                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("Id"));
-
-                    b.HasIndex("PlayerName", "UserId")
+                    b.HasIndex("PlaylistSetId")
                         .IsUnique();
 
                     b.ToTable("Players");
                 });
 
-            modelBuilder.Entity("Randomizer.Dal.PlayerPlaylist", b =>
+            modelBuilder.Entity("Randomizer.Dal.Playlist", b =>
                 {
                     b.Property<Guid>("PlaylistId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<bool>("IsEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<Guid>("PlayerId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("PlaylistName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("PlaylistType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("RemotePlaylistId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("RemotePlaylistType")
-                        .HasColumnType("int");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("PlaylistId");
 
-                    SqlServerKeyBuilderExtensions.IsClustered(b.HasKey("PlaylistId"), false);
+                    b.HasIndex("PlaylistId");
 
-                    b.HasIndex("Id");
-
-                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("Id"));
-
-                    b.HasIndex("PlayerId");
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistId"));
 
                     b.ToTable("Playlists");
                 });
 
-            modelBuilder.Entity("Randomizer.Dal.PlaylistTrack", b =>
+            modelBuilder.Entity("Randomizer.Dal.PlaylistSet", b =>
                 {
-                    b.Property<Guid>("TrackId")
+                    b.Property<Guid>("PlaylistSetId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                    b.Property<string>("Owner")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<string>("PlaylistSetName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.HasKey("PlaylistSetId");
+
+                    b.HasIndex("Owner");
+
+                    b.HasIndex("PlaylistSetId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistSetId"));
+
+                    b.ToTable("PlaylistSets");
+                });
+
+            modelBuilder.Entity("Randomizer.Dal.PlaylistSetPlaylistMapping", b =>
+                {
+                    b.Property<Guid>("PlaylistSetPlaylistMappingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PlaylistId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PlaylistSetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("PlaylistSetPlaylistMappingId");
+
+                    b.HasIndex("PlaylistId");
+
+                    b.HasIndex("PlaylistSetId");
+
+                    b.HasIndex("PlaylistSetPlaylistMappingId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistSetPlaylistMappingId"));
+
+                    b.ToTable("PlaylistSetPlaylistMappings");
+                });
+
+            modelBuilder.Entity("Randomizer.Dal.PlaylistTrack", b =>
+                {
+                    b.Property<Guid>("PlaylistTrackId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PlaylistId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("RemoteTrackId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("TrackName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.HasKey("TrackId");
-
-                    SqlServerKeyBuilderExtensions.IsClustered(b.HasKey("TrackId"), false);
-
-                    b.HasIndex("Id");
-
-                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("Id"));
+                    b.HasKey("PlaylistTrackId");
 
                     b.HasIndex("PlaylistId");
+
+                    b.HasIndex("PlaylistTrackId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistTrackId"));
 
                     b.ToTable("PlaylistTracks");
                 });
 
-            modelBuilder.Entity("Randomizer.Dal.TrackWeight", b =>
+            modelBuilder.Entity("Randomizer.Dal.Player", b =>
                 {
-                    b.Property<Guid>("WeightId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid>("TrackId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<float>("WeightValue")
-                        .HasColumnType("real");
-
-                    b.HasKey("WeightId");
-
-                    SqlServerKeyBuilderExtensions.IsClustered(b.HasKey("WeightId"), false);
-
-                    b.HasIndex("Id");
-
-                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("Id"));
-
-                    b.HasIndex("TrackId")
-                        .IsUnique();
-
-                    b.ToTable("TrackWeights");
-                });
-
-            modelBuilder.Entity("Randomizer.Dal.PlayerPlaylist", b =>
-                {
-                    b.HasOne("Randomizer.Dal.Player", "Player")
-                        .WithMany("Playlists")
-                        .HasForeignKey("PlayerId")
+                    b.HasOne("Randomizer.Dal.PlaylistSet", "PlaylistSet")
+                        .WithOne("Player")
+                        .HasForeignKey("Randomizer.Dal.Player", "PlaylistSetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Player");
+                    b.Navigation("PlaylistSet");
+                });
+
+            modelBuilder.Entity("Randomizer.Dal.PlaylistSetPlaylistMapping", b =>
+                {
+                    b.HasOne("Randomizer.Dal.Playlist", "Playlist")
+                        .WithMany("PlaylistSetPlaylistMappings")
+                        .HasForeignKey("PlaylistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Randomizer.Dal.PlaylistSet", "PlaylistSet")
+                        .WithMany("PlaylistSetPlaylistMappings")
+                        .HasForeignKey("PlaylistSetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Playlist");
+
+                    b.Navigation("PlaylistSet");
                 });
 
             modelBuilder.Entity("Randomizer.Dal.PlaylistTrack", b =>
                 {
-                    b.HasOne("Randomizer.Dal.PlayerPlaylist", "Playlist")
+                    b.HasOne("Randomizer.Dal.Playlist", "Playlist")
                         .WithMany("PlaylistTracks")
                         .HasForeignKey("PlaylistId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -190,30 +202,18 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
                     b.Navigation("Playlist");
                 });
 
-            modelBuilder.Entity("Randomizer.Dal.TrackWeight", b =>
+            modelBuilder.Entity("Randomizer.Dal.Playlist", b =>
                 {
-                    b.HasOne("Randomizer.Dal.PlaylistTrack", "Track")
-                        .WithOne("TrackWeight")
-                        .HasForeignKey("Randomizer.Dal.TrackWeight", "TrackId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("PlaylistSetPlaylistMappings");
 
-                    b.Navigation("Track");
-                });
-
-            modelBuilder.Entity("Randomizer.Dal.Player", b =>
-                {
-                    b.Navigation("Playlists");
-                });
-
-            modelBuilder.Entity("Randomizer.Dal.PlayerPlaylist", b =>
-                {
                     b.Navigation("PlaylistTracks");
                 });
 
-            modelBuilder.Entity("Randomizer.Dal.PlaylistTrack", b =>
+            modelBuilder.Entity("Randomizer.Dal.PlaylistSet", b =>
                 {
-                    b.Navigation("TrackWeight");
+                    b.Navigation("Player");
+
+                    b.Navigation("PlaylistSetPlaylistMappings");
                 });
 #pragma warning restore 612, 618
         }
