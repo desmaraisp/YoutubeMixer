@@ -1,0 +1,177 @@
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace Randomizer.Dal.Migrations.Postgresql.Migrations
+{
+    /// <inheritdoc />
+    public partial class InitialDatabase : Migration
+    {
+        /// <inheritdoc />
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.CreateTable(
+                name: "PlaylistSets",
+                columns: table => new
+                {
+                    PlaylistSetId = table.Column<Guid>(type: "uuid", nullable: false),
+                    PlaylistSetName = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    Owner = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PlaylistSets", x => x.PlaylistSetId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Playlists",
+                columns: table => new
+                {
+                    PlaylistId = table.Column<Guid>(type: "uuid", nullable: false),
+                    PlaylistName = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    RemotePlaylistId = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    PlaylistType = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Playlists", x => x.PlaylistId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Players",
+                columns: table => new
+                {
+                    PlayerId = table.Column<Guid>(type: "uuid", nullable: false),
+                    CurrentTrackIndex = table.Column<int>(type: "integer", nullable: false),
+                    OrderingSeed = table.Column<int>(type: "integer", nullable: false),
+                    PlaylistSetId = table.Column<Guid>(type: "uuid", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Players", x => x.PlayerId);
+                    table.ForeignKey(
+                        name: "FK_Players_PlaylistSets_PlaylistSetId",
+                        column: x => x.PlaylistSetId,
+                        principalTable: "PlaylistSets",
+                        principalColumn: "PlaylistSetId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PlaylistSetPlaylistMappings",
+                columns: table => new
+                {
+                    PlaylistSetPlaylistMappingId = table.Column<Guid>(type: "uuid", nullable: false),
+                    PlaylistSetId = table.Column<Guid>(type: "uuid", nullable: false),
+                    PlaylistId = table.Column<Guid>(type: "uuid", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PlaylistSetPlaylistMappings", x => x.PlaylistSetPlaylistMappingId);
+                    table.ForeignKey(
+                        name: "FK_PlaylistSetPlaylistMappings_PlaylistSets_PlaylistSetId",
+                        column: x => x.PlaylistSetId,
+                        principalTable: "PlaylistSets",
+                        principalColumn: "PlaylistSetId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_PlaylistSetPlaylistMappings_Playlists_PlaylistId",
+                        column: x => x.PlaylistId,
+                        principalTable: "Playlists",
+                        principalColumn: "PlaylistId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PlaylistTracks",
+                columns: table => new
+                {
+                    PlaylistTrackId = table.Column<Guid>(type: "uuid", nullable: false),
+                    TrackName = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    RemoteTrackId = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    PlaylistId = table.Column<Guid>(type: "uuid", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PlaylistTracks", x => x.PlaylistTrackId);
+                    table.ForeignKey(
+                        name: "FK_PlaylistTracks_Playlists_PlaylistId",
+                        column: x => x.PlaylistId,
+                        principalTable: "Playlists",
+                        principalColumn: "PlaylistId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Players_PlayerId",
+                table: "Players",
+                column: "PlayerId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Players_PlaylistSetId",
+                table: "Players",
+                column: "PlaylistSetId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistSetPlaylistMappings_PlaylistId",
+                table: "PlaylistSetPlaylistMappings",
+                column: "PlaylistId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistSetPlaylistMappings_PlaylistSetId",
+                table: "PlaylistSetPlaylistMappings",
+                column: "PlaylistSetId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistSetPlaylistMappings_PlaylistSetPlaylistMappingId",
+                table: "PlaylistSetPlaylistMappings",
+                column: "PlaylistSetPlaylistMappingId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistSets_Owner",
+                table: "PlaylistSets",
+                column: "Owner");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistSets_PlaylistSetId",
+                table: "PlaylistSets",
+                column: "PlaylistSetId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistTracks_PlaylistId",
+                table: "PlaylistTracks",
+                column: "PlaylistId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistTracks_PlaylistTrackId",
+                table: "PlaylistTracks",
+                column: "PlaylistTrackId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Playlists_PlaylistId",
+                table: "Playlists",
+                column: "PlaylistId");
+        }
+
+        /// <inheritdoc />
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropTable(
+                name: "Players");
+
+            migrationBuilder.DropTable(
+                name: "PlaylistSetPlaylistMappings");
+
+            migrationBuilder.DropTable(
+                name: "PlaylistTracks");
+
+            migrationBuilder.DropTable(
+                name: "PlaylistSets");
+
+            migrationBuilder.DropTable(
+                name: "Playlists");
+        }
+    }
+}
