@@ -13,6 +13,7 @@ using Microsoft.OpenApi;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Http.Json;
 using Randomizer.Api.Features.Database;
+using Microsoft.AspNetCore.Authorization;
 
 internal sealed class Program
 {
@@ -78,8 +79,12 @@ internal sealed class Program
 		builder.Services.AddAuthorizationBuilder()
 				.AddPolicy(
 					RouteUserIdAuthorizationHandler.RouteUserIdPolicyName,
-					policy => policy.Requirements.Add(new RouteUserIdAuthorizationRequirement())
+					policy => policy
+						.RequireAuthenticatedUser()
+						.Requirements.Add(new RouteUserIdAuthorizationRequirement())
 				);
+		builder.Services.AddSingleton<IAuthorizationHandler, RouteUserIdAuthorizationHandler>();
+
 
 		builder.Services.AddOptions<DatabaseOptions>()
 				.BindConfiguration("DatabaseConfiguration");
@@ -150,6 +155,7 @@ internal sealed class Program
 		builder.Services.AddAuthorization();
 
 		var app = builder.Build();
+		app.Services.CreateScope().ServiceProvider.GetRequiredService<RandomizerContext>().Database.EnsureCreated();
 
 		app.MapHealthChecks("/health");
 		app.MapOpenApi();
@@ -160,6 +166,7 @@ internal sealed class Program
 
 		app.UseSerilogRequestLogging();
 		app.UseExceptionHandler();
+		app.UseAuthentication();
 		app.UseAuthorization();
 		app.MapControllers();
 
