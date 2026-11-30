@@ -32,6 +32,10 @@ public class RandomizerContext(DbContextOptions<RandomizerContext> options) : Db
 
 			c.Property(x => x.PlaylistName).HasMaxLength(255);
 			c.Property(x => x.RemotePlaylistId).HasMaxLength(100);
+
+			c.Property(x => x.UserId).HasMaxLength(100);
+			c.HasIndex(x => x.UserId);
+
 		});
 
 		modelBuilder.Entity<PlaylistTrack>(c =>
@@ -69,10 +73,10 @@ public class RandomizerContext(DbContextOptions<RandomizerContext> options) : Db
 			c.Property(x => x.PlaylistSetId).HasValueGenerator<SequentialGuidValueGenerator>();
 			c.HasIndex(x => x.PlaylistSetId).IsClustered(true);
 
-			c.Property(x => x.Owner).HasMaxLength(100);
+			c.Property(x => x.UserId).HasMaxLength(100);
 			c.Property(x => x.PlaylistSetName).HasMaxLength(255);
 
-			c.HasIndex(x => x.Owner);
+			c.HasIndex(x => x.UserId);
 		});
 	}
 }
