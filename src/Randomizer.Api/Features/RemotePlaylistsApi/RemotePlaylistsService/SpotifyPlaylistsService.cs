@@ -4,14 +4,8 @@ using Microsoft.AspNetCore.WebUtilities;
 
 namespace Randomizer.Api.Features.RemotePlaylistsApi.RemotePlaylistsService;
 
-public class SpotifyPlaylistsService : IRemotePlaylistsService
+public class SpotifyPlaylistsService(HttpClient httpClient) : IRemotePlaylistsService
 {
-	private readonly HttpClient httpClient;
-	public SpotifyPlaylistsService(HttpClient httpClient)
-	{
-		this.httpClient = httpClient;
-	}
-
 	public async Task<GetRemotePlaylistDto> GetPlaylistContents(string playlistId, CancellationToken cancellationToken)
 	{
 		var res = await GetPlaylistDetails(playlistId, 0, cancellationToken);

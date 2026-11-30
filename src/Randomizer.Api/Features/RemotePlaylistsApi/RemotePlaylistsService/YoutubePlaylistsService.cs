@@ -3,15 +3,8 @@ using Google.Apis.YouTube.v3.Data;
 
 namespace Randomizer.Api.Features.RemotePlaylistsApi.RemotePlaylistsService;
 
-public class YoutubePlaylistsService : IRemotePlaylistsService
+public class YoutubePlaylistsService(YouTubeService youTubeService) : IRemotePlaylistsService
 {
-	private readonly YouTubeService youTubeService;
-
-	public YoutubePlaylistsService(YouTubeService youTubeService)
-	{
-		this.youTubeService = youTubeService;
-	}
-
 	public async Task<GetRemotePlaylistDto> GetPlaylistContents(string playlistId, CancellationToken cancellationToken)
 	{
 		var dataTask = GetPlaylistData(playlistId, cancellationToken);
@@ -58,5 +51,22 @@ public class YoutubePlaylistsService : IRemotePlaylistsService
 			nextPageToken = response.NextPageToken;
 		}
 		return res;
+	}
+}
+
+public class FakeYoutubePlaylistsService : IRemotePlaylistsService
+{
+	public Task<GetRemotePlaylistDto> GetPlaylistContents(string playlistId, CancellationToken cancellationToken)
+	{
+		return Task.FromResult(new GetRemotePlaylistDto
+		{
+			PlaylistName = "test playlist",
+			Tracks = [
+				new PlaylistTrack {
+					RemoteTrackId = "fRyhqobl0sk",
+					TrackName = "test track"
+				}
+			]
+		});
 	}
 }

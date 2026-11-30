@@ -5,8 +5,16 @@ namespace Randomizer.Api.Features.RemotePlaylistsApi;
 public class RemotePlaylistsServiceOptions
 {
 	[Required]
-	public required string ClientId { get; init; }
+	public required string SpotifyClientId { get; init; }
 
 	[Required]
-	public required string ClientSecret { get; init; }
+	public required string SpotifyClientSecret { get; init; }
+
+	public YoutubeServiceImplementation YoutubeServiceImplementation { get; init; } = YoutubeServiceImplementation.GoogleApi;
+}
+
+public enum YoutubeServiceImplementation
+{
+	Fake,
+	GoogleApi
 }

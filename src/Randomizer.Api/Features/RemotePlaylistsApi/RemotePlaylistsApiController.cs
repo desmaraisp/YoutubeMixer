@@ -1,4 +1,4 @@
-using Asp.Versioning;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Randomizer.Api.Features.RemotePlaylistsApi.RemotePlaylistsService;
@@ -8,24 +8,17 @@ namespace Randomizer.Api.Features.RemotePlaylistsApi;
 
 
 [ApiController]
-[Authorize]
-[ApiVersion(1.0)]
-[Route("api/v{version:apiVersion}/remote-playlists")]
-public class RemotePlaylistsApiController : ControllerBase
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+[Route("api/v1/remote-playlists")]
+public class RemotePlaylistsApiController(IRemotePlaylistsServiceResolver serviceResolver) : ControllerBase
 {
-	private readonly IServiceProvider serviceProvider;
-
-	public RemotePlaylistsApiController(IServiceProvider serviceProvider)
-	{
-		this.serviceProvider = serviceProvider;
-	}
-
 	[HttpGet]
+	[ProducesResponseType(typeof(GetRemotePlaylistApiModel), 200)]
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 404)]
 	public async Task<ActionResult<GetRemotePlaylistApiModel>> GetRemotePlaylistContents(string playlistId, MusicProvider musicProvider)
 	{
-		var res = await serviceProvider.GetRequiredKeyedService<IRemotePlaylistsService>(musicProvider)
+		var res = await serviceResolver.GetService(musicProvider)
 						.GetPlaylistContents(playlistId, HttpContext.RequestAborted);
 
 		return Ok(new GetRemotePlaylistApiModel
