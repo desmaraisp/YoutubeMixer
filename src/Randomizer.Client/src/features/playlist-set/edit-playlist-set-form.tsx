@@ -8,6 +8,7 @@ import { useAuth } from "../auth/auth-provider"
 import { PlaylistSetDeleteButton } from "./playlist-set-delete-button"
 import { useRouter } from "@tanstack/react-router"
 import { ShowError } from "../error-handler/error-handler"
+import { PlaylistSetPlayButton } from "./playlist-set-play-button"
 
 type SetterLambda = () => string[]
 export function EditPlaylistSetForm({ playlistSet }: { playlistSet: GetPlaylistSetApiModel }) {
@@ -38,6 +39,7 @@ export function EditPlaylistSetForm({ playlistSet }: { playlistSet: GetPlaylistS
 		<Stack>
 			<Group justify="flex-end">
 				<TextInput {...form.getInputProps("name")} style={{ flexGrow: 3 }} />
+				<PlaylistSetPlayButton playlistSet={playlistSet} />
 				<PlaylistSetDeleteButton playlistSet={playlistSet} callback={async () => await router.navigate({ to: '/playlist-sets' })} />
 			</Group>
 

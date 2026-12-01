@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId } from '../../gen'
-import { useAuth } from '../../features/auth/auth-provider'
+import { useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId } from '../../../gen'
+import { useAuth } from '../../../features/auth/auth-provider'
 import { Card, Loader } from '@mantine/core'
-import { EditPlaylistSetForm } from '../../features/playlist-set/edit-playlist-set-form'
-import { ShowError } from '../../features/error-handler/error-handler'
+import { EditPlaylistSetForm } from '../../../features/playlist-set/edit-playlist-set-form'
+import { ShowError } from '../../../features/error-handler/error-handler'
 
-export const Route = createFileRoute('/_auth/playlist-sets/$playlistSetId')({
+export const Route = createFileRoute('/_auth/playlist-sets/$playlistSetId/')({
 	component: RouteComponent,
 })
 
