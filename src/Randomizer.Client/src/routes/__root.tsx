@@ -19,9 +19,7 @@ function RootLayout() {
 						<Burger
 							style={{ marginRight: 'auto' }}
 							opened={opened}
-							onClick={toggle}
-							size="sm" />
-
+							onClick={toggle} />
 						<AuthButton />
 						<ThemeSelector />
 					</Flex>
@@ -33,7 +31,7 @@ function RootLayout() {
 					<AppShell.Section grow>
 						<Stack align='center'>
 							<Anchor mx='sm' underline='never' renderRoot={(props) => <Link to="/" {...props} />}>Home</Anchor>
-							<Anchor mx='sm' underline='never' renderRoot={(props) => <Link to="/player" {...props} />}>Player</Anchor>
+							<Anchor mx='sm' underline='never' renderRoot={(props) => <Link to="/playlist-sets" {...props} />}>Playlist sets</Anchor>
 							<Anchor mx='sm' underline='never' renderRoot={(props) => <Link to="/playlists" {...props} />}>Playlists</Anchor>
 						</Stack>
 					</AppShell.Section>

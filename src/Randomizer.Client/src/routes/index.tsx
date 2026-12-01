@@ -41,7 +41,7 @@ function Index() {
 			<Space h="md" />
 
 			<Text>
-				Ready to elevate your playlist game? Head over <Anchor renderRoot={(props) => <Link to="/playlists" {...props} />}>here</Anchor> to add your first playlist, then enjoy your playlist <Anchor renderRoot={(props) => <Link to="/player" {...props} />}>here</Anchor>.
+				Ready to elevate your playlist game? Head over <Anchor renderRoot={(props) => <Link to="/playlists" {...props} />}>here</Anchor> to import your favorite playlist, then build your own playlist sets <Anchor renderRoot={(props) => <Link to="/playlist-sets" {...props} />}>here</Anchor>.
 			</Text>
 			<Space h="xl" />
 
