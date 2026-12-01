@@ -11,6 +11,7 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   QueryClient,
   QueryFunction,
   QueryKey,
@@ -22,10 +23,14 @@ import type {
 import type {
   GetApiV1RemotePlaylistsParams,
   GetRemotePlaylistApiModel,
-  ProblemDetails
+  ProblemDetails,
+  ValidationProblemDetails
 } from '../model';
 
+import getApiV1RemotePlaylistsMutator from '../../features/auth/authorized-fetch';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 
@@ -57,6 +62,21 @@ export type getApiV1RemotePlaylistsResponse200ApplicationJson = {
 export type getApiV1RemotePlaylistsResponse200TextJson = {
   data: GetRemotePlaylistApiModel
   status: 200
+}
+
+export type getApiV1RemotePlaylistsResponse400TextPlain = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type getApiV1RemotePlaylistsResponse400ApplicationJson = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type getApiV1RemotePlaylistsResponse400TextJson = {
+  data: ValidationProblemDetails
+  status: 400
 }
 
 export type getApiV1RemotePlaylistsResponse401TextPlain = {
@@ -92,7 +112,7 @@ export type getApiV1RemotePlaylistsResponse404TextJson = {
 export type getApiV1RemotePlaylistsResponseSuccess = (getApiV1RemotePlaylistsResponse200TextPlain | getApiV1RemotePlaylistsResponse200ApplicationJson | getApiV1RemotePlaylistsResponse200TextJson) & {
   headers: Headers;
 };
-export type getApiV1RemotePlaylistsResponseError = (getApiV1RemotePlaylistsResponse401TextPlain | getApiV1RemotePlaylistsResponse401ApplicationJson | getApiV1RemotePlaylistsResponse401TextJson | getApiV1RemotePlaylistsResponse404TextPlain | getApiV1RemotePlaylistsResponse404ApplicationJson | getApiV1RemotePlaylistsResponse404TextJson) & {
+export type getApiV1RemotePlaylistsResponseError = (getApiV1RemotePlaylistsResponse400TextPlain | getApiV1RemotePlaylistsResponse400ApplicationJson | getApiV1RemotePlaylistsResponse400TextJson | getApiV1RemotePlaylistsResponse401TextPlain | getApiV1RemotePlaylistsResponse401ApplicationJson | getApiV1RemotePlaylistsResponse401TextJson | getApiV1RemotePlaylistsResponse404TextPlain | getApiV1RemotePlaylistsResponse404ApplicationJson | getApiV1RemotePlaylistsResponse404TextJson) & {
   headers: Headers;
 };
 
@@ -113,23 +133,16 @@ export const getGetApiV1RemotePlaylistsUrl = (params?: GetApiV1RemotePlaylistsPa
   return stringifiedParams.length > 0 ? `/api/v1/remote-playlists?${stringifiedParams}` : `/api/v1/remote-playlists`
 }
 
-export const getApiV1RemotePlaylists = async (params?: GetApiV1RemotePlaylistsParams, options?: RequestInit): Promise<getApiV1RemotePlaylistsResponse> => {
+export const getApiV1RemotePlaylists = async (params?: GetApiV1RemotePlaylistsParams, options?: Parameters<typeof getApiV1RemotePlaylistsMutator>[1]): Promise<getApiV1RemotePlaylistsResponse> => {
 
-  const res = await fetch(getGetApiV1RemotePlaylistsUrl(params),
+  return getApiV1RemotePlaylistsMutator<getApiV1RemotePlaylistsResponse>(getGetApiV1RemotePlaylistsUrl(params),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getApiV1RemotePlaylistsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as getApiV1RemotePlaylistsResponse
-}
+);}
 
 
 
@@ -142,16 +155,16 @@ export const getGetApiV1RemotePlaylistsQueryKey = (params?: GetApiV1RemotePlayli
     }
 
 
-export const getGetApiV1RemotePlaylistsQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ProblemDetails>(params?: GetApiV1RemotePlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>>, fetch?: RequestInit}
+export const getGetApiV1RemotePlaylistsQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ValidationProblemDetails | ProblemDetails>(params?: GetApiV1RemotePlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>>, request?: SecondParameter<typeof getApiV1RemotePlaylistsMutator>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiV1RemotePlaylistsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>> = ({ signal }) => getApiV1RemotePlaylists(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>> = ({ signal }) => getApiV1RemotePlaylists(params, { signal, ...requestOptions });
 
 
 
@@ -161,35 +174,35 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 }
 
 export type GetApiV1RemotePlaylistsQueryResult = NonNullable<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>>
-export type GetApiV1RemotePlaylistsQueryError = ProblemDetails
+export type GetApiV1RemotePlaylistsQueryError = ValidationProblemDetails | ProblemDetails
 
 
-export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ProblemDetails>(
+export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ValidationProblemDetails | ProblemDetails>(
  params: undefined |  GetApiV1RemotePlaylistsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiV1RemotePlaylists>>,
           TError,
           Awaited<ReturnType<typeof getApiV1RemotePlaylists>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1RemotePlaylistsMutator>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ProblemDetails>(
+export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ValidationProblemDetails | ProblemDetails>(
  params?: GetApiV1RemotePlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiV1RemotePlaylists>>,
           TError,
           Awaited<ReturnType<typeof getApiV1RemotePlaylists>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1RemotePlaylistsMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ProblemDetails>(
- params?: GetApiV1RemotePlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>>, fetch?: RequestInit}
+export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ValidationProblemDetails | ProblemDetails>(
+ params?: GetApiV1RemotePlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>>, request?: SecondParameter<typeof getApiV1RemotePlaylistsMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ProblemDetails>(
- params?: GetApiV1RemotePlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>>, fetch?: RequestInit}
+export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError = ValidationProblemDetails | ProblemDetails>(
+ params?: GetApiV1RemotePlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>, TError, TData>>, request?: SecondParameter<typeof getApiV1RemotePlaylistsMutator>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -201,6 +214,17 @@ export function useGetApiV1RemotePlaylists<TData = Awaited<ReturnType<typeof get
 }
 
 
+/**
+ * @summary Invalidates the {@link useGetApiV1RemotePlaylists} query
+ */
+export const invalidateGetApiV1RemotePlaylists = async (
+ queryClient: QueryClient, params?: GetApiV1RemotePlaylistsParams, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetApiV1RemotePlaylistsQueryKey(params) }, options);
+
+  return queryClient;
+}
 
 
 

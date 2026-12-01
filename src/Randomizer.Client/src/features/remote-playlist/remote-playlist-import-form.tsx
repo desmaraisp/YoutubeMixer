@@ -1,0 +1,102 @@
+import { schemaResolver, useForm } from "@mantine/form";
+import { Text, Button, Card, Select, Stack, TextInput } from "@mantine/core";
+import { RemotePlaylistSchema, type RemotePlaylistModel } from "./remote-playlist-schema";
+import { MusicProvider, type GetRemotePlaylistApiModel, type PlaylistTrackApiModel } from "../../gen/model";
+import { getApiV1RemotePlaylists, invalidateGetApiV1UsersUserIdLocalPlaylists, usePostApiV1UsersUserIdLocalPlaylists } from "../../gen";
+import { useState } from "react";
+import { useAuth } from "../auth/auth-provider";
+import { notifications } from "@mantine/notifications";
+import { useQueryClient } from "@tanstack/react-query";
+
+
+export function RemotePlaylistImportForm() {
+	const auth = useAuth();
+	const queryClient = useQueryClient()
+	const postMutation = usePostApiV1UsersUserIdLocalPlaylists()
+	const [pendingPlaylist, setPendingPlaylist] = useState<GetRemotePlaylistApiModel | null>(null)
+
+	const fetchForm = useForm<RemotePlaylistModel>({
+		validate: schemaResolver(RemotePlaylistSchema),
+		initialValues: {
+			playlistType: MusicProvider.Spotify,
+			remotePlaylistId: '',
+		}
+	})
+	const fetchFormHandler = async (data: RemotePlaylistModel) => {
+		const result = await getApiV1RemotePlaylists({
+			musicProvider: data.playlistType,
+			playlistId: data.remotePlaylistId
+		})
+
+		if (result.status === 200) {
+			setPendingPlaylist(result.data)
+			return
+		}
+		if (result.status === 404) {
+			fetchForm.setFieldError('remotePlaylistId', 'Playlist not found')
+			return
+		}
+
+		notifications.show({
+			title: 'Something went wrong',
+			message: result.data.title,
+			color: "red"
+		})
+	}
+
+	return (
+		<>
+			<Card withBorder>
+				{
+					pendingPlaylist === null ?
+						<form onSubmit={fetchForm.onSubmit(fetchFormHandler)}>
+							<Stack>
+								<TextInput label="Playlist Id" {...fetchForm.getInputProps("remotePlaylistId")} />
+								<Select
+									clearable
+									{...fetchForm.getInputProps(`playlistType`)}
+									data={Object.keys(MusicProvider)}
+								/>
+
+								<Button type='submit'>Submit</Button>
+							</Stack>
+						</form> :
+						<Stack>
+							<Text>
+								{
+									`Importing a playlist '${pendingPlaylist.playlistName}' from ${pendingPlaylist?.musicProvider}`
+								}
+							</Text>
+							<Text>
+								{
+									`${pendingPlaylist?.tracks.length} tracks found`
+								}
+							</Text>
+
+							<Button onClick={() => { setPendingPlaylist(null) }}>Cancel</Button>
+							<Button loading={postMutation.isPending} onClick={async () => {
+								postMutation.mutate({
+									userId: auth?.user?.uid ?? '',
+									data: {
+										musicProvider: pendingPlaylist.musicProvider,
+										playlistName: pendingPlaylist.playlistName,
+										remotePlaylistId: pendingPlaylist.playlistId,
+										tracks: pendingPlaylist.tracks.map<PlaylistTrackApiModel>(x => ({
+											remoteTrackId: x.remoteTrackId,
+											trackName: x.trackName
+										}))
+									}
+								}, {
+									onSuccess: async () => {
+										setPendingPlaylist(null)
+										await invalidateGetApiV1UsersUserIdLocalPlaylists(queryClient, auth?.user?.uid ?? '')
+
+									}
+								})
+							}}>Accept new playlist</Button>
+						</Stack>
+				}
+			</Card>
+		</>
+	)
+}

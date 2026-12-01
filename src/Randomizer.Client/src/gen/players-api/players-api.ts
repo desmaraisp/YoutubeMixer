@@ -12,6 +12,7 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   MutationFunction,
   QueryClient,
   QueryFunction,
@@ -28,7 +29,14 @@ import type {
   PostOrPutPlayerApiModel
 } from '../model';
 
+import getApiV1UsersUserIdPlayersPlayerIdMutator from '../../features/auth/authorized-fetch';
+import putApiV1UsersUserIdPlayersPlayerIdMutator from '../../features/auth/authorized-fetch';
+import deleteApiV1UsersUserIdPlayersPlayerIdMutator from '../../features/auth/authorized-fetch';
+import getApiV1UsersUserIdPlayersMutator from '../../features/auth/authorized-fetch';
+import postApiV1UsersUserIdPlayersMutator from '../../features/auth/authorized-fetch';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
@@ -99,23 +107,16 @@ export const getGetApiV1UsersUserIdPlayersPlayerIdUrl = (userId: string,
 }
 
 export const getApiV1UsersUserIdPlayersPlayerId = async (userId: string,
-    playerId: string, options?: RequestInit): Promise<getApiV1UsersUserIdPlayersPlayerIdResponse> => {
+    playerId: string, options?: Parameters<typeof getApiV1UsersUserIdPlayersPlayerIdMutator>[1]): Promise<getApiV1UsersUserIdPlayersPlayerIdResponse> => {
 
-  const res = await fetch(getGetApiV1UsersUserIdPlayersPlayerIdUrl(userId,playerId),
+  return getApiV1UsersUserIdPlayersPlayerIdMutator<getApiV1UsersUserIdPlayersPlayerIdResponse>(getGetApiV1UsersUserIdPlayersPlayerIdUrl(userId,playerId),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getApiV1UsersUserIdPlayersPlayerIdResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as getApiV1UsersUserIdPlayersPlayerIdResponse
-}
+);}
 
 
 
@@ -130,16 +131,16 @@ export const getGetApiV1UsersUserIdPlayersPlayerIdQueryKey = (userId: string,
 
 
 export const getGetApiV1UsersUserIdPlayersPlayerIdQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError = unknown>(userId: string,
-    playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError, TData>>, fetch?: RequestInit}
+    playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersPlayerIdMutator>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiV1UsersUserIdPlayersPlayerIdQueryKey(userId,playerId);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>> = ({ signal }) => getApiV1UsersUserIdPlayersPlayerId(userId,playerId, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>> = ({ signal }) => getApiV1UsersUserIdPlayersPlayerId(userId,playerId, { signal, ...requestOptions });
 
 
 
@@ -160,7 +161,7 @@ export function useGetApiV1UsersUserIdPlayersPlayerId<TData = Awaited<ReturnType
           TError,
           Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersPlayerIdMutator>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1UsersUserIdPlayersPlayerId<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError = unknown>(
@@ -171,17 +172,17 @@ export function useGetApiV1UsersUserIdPlayersPlayerId<TData = Awaited<ReturnType
           TError,
           Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersPlayerIdMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1UsersUserIdPlayersPlayerId<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError = unknown>(
  userId: string,
-    playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError, TData>>, fetch?: RequestInit}
+    playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersPlayerIdMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1UsersUserIdPlayersPlayerId<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError = unknown>(
  userId: string,
-    playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError, TData>>, fetch?: RequestInit}
+    playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayersPlayerId>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersPlayerIdMutator>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -193,6 +194,18 @@ export function useGetApiV1UsersUserIdPlayersPlayerId<TData = Awaited<ReturnType
 }
 
 
+/**
+ * @summary Invalidates the {@link useGetApiV1UsersUserIdPlayersPlayerId} query
+ */
+export const invalidateGetApiV1UsersUserIdPlayersPlayerId = async (
+ queryClient: QueryClient, userId: string,
+    playerId: string, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetApiV1UsersUserIdPlayersPlayerIdQueryKey(userId,playerId) }, options);
+
+  return queryClient;
+}
 
 
 
@@ -230,23 +243,16 @@ export const getPutApiV1UsersUserIdPlayersPlayerIdUrl = (userId: string,
 
 export const putApiV1UsersUserIdPlayersPlayerId = async (userId: string,
     playerId: string,
-    postOrPutPlayerApiModel: PostOrPutPlayerApiModel, options?: RequestInit): Promise<putApiV1UsersUserIdPlayersPlayerIdResponse> => {
+    postOrPutPlayerApiModel: PostOrPutPlayerApiModel, options?: Parameters<typeof putApiV1UsersUserIdPlayersPlayerIdMutator>[1]): Promise<putApiV1UsersUserIdPlayersPlayerIdResponse> => {
 
-  const res = await fetch(getPutApiV1UsersUserIdPlayersPlayerIdUrl(userId,playerId),
+  return putApiV1UsersUserIdPlayersPlayerIdMutator<putApiV1UsersUserIdPlayersPlayerIdResponse>(getPutApiV1UsersUserIdPlayersPlayerIdUrl(userId,playerId),
   {
     ...options,
     method: 'PUT',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(postOrPutPlayerApiModel)
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: putApiV1UsersUserIdPlayersPlayerIdResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as putApiV1UsersUserIdPlayersPlayerIdResponse
-}
+);}
 
 
 
@@ -255,15 +261,15 @@ export const putApiV1UsersUserIdPlayersPlayerId = async (userId: string,
 export const getPutApiV1UsersUserIdPlayersPlayerIdMutationKey = () => ['putApiV1UsersUserIdPlayersPlayerId'] as const;
 
 export const getPutApiV1UsersUserIdPlayersPlayerIdMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlayersPlayerId>>, TError,PutApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlayersPlayerId>>, TError,PutApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1UsersUserIdPlayersPlayerIdMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlayersPlayerId>>, TError,PutApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext> => {
 
 const mutationKey = getPutApiV1UsersUserIdPlayersPlayerIdMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -271,7 +277,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiV1UsersUserIdPlayersPlayerId>>, PutApiV1UsersUserIdPlayersPlayerIdMutationVariables> = (props) => {
           const {userId,playerId,data} = props ?? {};
 
-          return  putApiV1UsersUserIdPlayersPlayerId(userId,playerId,data,fetchOptions)
+          return  putApiV1UsersUserIdPlayersPlayerId(userId,playerId,data,requestOptions)
         }
 
 
@@ -287,7 +293,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type PutApiV1UsersUserIdPlayersPlayerIdMutationVariables = {userId: string;playerId: string;data: PostOrPutPlayerApiModel}
 
     export const usePutApiV1UsersUserIdPlayersPlayerId = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlayersPlayerId>>, TError,PutApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlayersPlayerId>>, TError,PutApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1UsersUserIdPlayersPlayerIdMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putApiV1UsersUserIdPlayersPlayerId>>,
         TError,
@@ -318,23 +324,16 @@ export const getDeleteApiV1UsersUserIdPlayersPlayerIdUrl = (userId: string,
 }
 
 export const deleteApiV1UsersUserIdPlayersPlayerId = async (userId: string,
-    playerId: string, options?: RequestInit): Promise<deleteApiV1UsersUserIdPlayersPlayerIdResponse> => {
+    playerId: string, options?: Parameters<typeof deleteApiV1UsersUserIdPlayersPlayerIdMutator>[1]): Promise<deleteApiV1UsersUserIdPlayersPlayerIdResponse> => {
 
-  const res = await fetch(getDeleteApiV1UsersUserIdPlayersPlayerIdUrl(userId,playerId),
+  return deleteApiV1UsersUserIdPlayersPlayerIdMutator<deleteApiV1UsersUserIdPlayersPlayerIdResponse>(getDeleteApiV1UsersUserIdPlayersPlayerIdUrl(userId,playerId),
   {
     ...options,
     method: 'DELETE'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: deleteApiV1UsersUserIdPlayersPlayerIdResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteApiV1UsersUserIdPlayersPlayerIdResponse
-}
+);}
 
 
 
@@ -343,15 +342,15 @@ export const deleteApiV1UsersUserIdPlayersPlayerId = async (userId: string,
 export const getDeleteApiV1UsersUserIdPlayersPlayerIdMutationKey = () => ['deleteApiV1UsersUserIdPlayersPlayerId'] as const;
 
 export const getDeleteApiV1UsersUserIdPlayersPlayerIdMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlayersPlayerId>>, TError,DeleteApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlayersPlayerId>>, TError,DeleteApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1UsersUserIdPlayersPlayerIdMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlayersPlayerId>>, TError,DeleteApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext> => {
 
 const mutationKey = getDeleteApiV1UsersUserIdPlayersPlayerIdMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -359,7 +358,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlayersPlayerId>>, DeleteApiV1UsersUserIdPlayersPlayerIdMutationVariables> = (props) => {
           const {userId,playerId} = props ?? {};
 
-          return  deleteApiV1UsersUserIdPlayersPlayerId(userId,playerId,fetchOptions)
+          return  deleteApiV1UsersUserIdPlayersPlayerId(userId,playerId,requestOptions)
         }
 
 
@@ -375,7 +374,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type DeleteApiV1UsersUserIdPlayersPlayerIdMutationVariables = {userId: string;playerId: string}
 
     export const useDeleteApiV1UsersUserIdPlayersPlayerId = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlayersPlayerId>>, TError,DeleteApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlayersPlayerId>>, TError,DeleteApiV1UsersUserIdPlayersPlayerIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1UsersUserIdPlayersPlayerIdMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlayersPlayerId>>,
         TError,
@@ -414,23 +413,16 @@ export const getGetApiV1UsersUserIdPlayersUrl = (userId: string,) => {
   return `/api/v1/users/${userId}/players`
 }
 
-export const getApiV1UsersUserIdPlayers = async (userId: string, options?: RequestInit): Promise<getApiV1UsersUserIdPlayersResponse> => {
+export const getApiV1UsersUserIdPlayers = async (userId: string, options?: Parameters<typeof getApiV1UsersUserIdPlayersMutator>[1]): Promise<getApiV1UsersUserIdPlayersResponse> => {
 
-  const res = await fetch(getGetApiV1UsersUserIdPlayersUrl(userId),
+  return getApiV1UsersUserIdPlayersMutator<getApiV1UsersUserIdPlayersResponse>(getGetApiV1UsersUserIdPlayersUrl(userId),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getApiV1UsersUserIdPlayersResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as getApiV1UsersUserIdPlayersResponse
-}
+);}
 
 
 
@@ -443,16 +435,16 @@ export const getGetApiV1UsersUserIdPlayersQueryKey = (userId: string,) => {
     }
 
 
-export const getGetApiV1UsersUserIdPlayersQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError = unknown>(userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError, TData>>, fetch?: RequestInit}
+export const getGetApiV1UsersUserIdPlayersQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError = unknown>(userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersMutator>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiV1UsersUserIdPlayersQueryKey(userId);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>> = ({ signal }) => getApiV1UsersUserIdPlayers(userId, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>> = ({ signal }) => getApiV1UsersUserIdPlayers(userId, { signal, ...requestOptions });
 
 
 
@@ -472,7 +464,7 @@ export function useGetApiV1UsersUserIdPlayers<TData = Awaited<ReturnType<typeof 
           TError,
           Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersMutator>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1UsersUserIdPlayers<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError = unknown>(
@@ -482,15 +474,15 @@ export function useGetApiV1UsersUserIdPlayers<TData = Awaited<ReturnType<typeof 
           TError,
           Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1UsersUserIdPlayers<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError = unknown>(
- userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError, TData>>, fetch?: RequestInit}
+ userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1UsersUserIdPlayers<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError = unknown>(
- userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError, TData>>, fetch?: RequestInit}
+ userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlayers>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlayersMutator>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -502,6 +494,17 @@ export function useGetApiV1UsersUserIdPlayers<TData = Awaited<ReturnType<typeof 
 }
 
 
+/**
+ * @summary Invalidates the {@link useGetApiV1UsersUserIdPlayers} query
+ */
+export const invalidateGetApiV1UsersUserIdPlayers = async (
+ queryClient: QueryClient, userId: string, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetApiV1UsersUserIdPlayersQueryKey(userId) }, options);
+
+  return queryClient;
+}
 
 
 
@@ -537,23 +540,16 @@ export const getPostApiV1UsersUserIdPlayersUrl = (userId: string,) => {
 }
 
 export const postApiV1UsersUserIdPlayers = async (userId: string,
-    postOrPutPlayerApiModel: PostOrPutPlayerApiModel, options?: RequestInit): Promise<postApiV1UsersUserIdPlayersResponse> => {
+    postOrPutPlayerApiModel: PostOrPutPlayerApiModel, options?: Parameters<typeof postApiV1UsersUserIdPlayersMutator>[1]): Promise<postApiV1UsersUserIdPlayersResponse> => {
 
-  const res = await fetch(getPostApiV1UsersUserIdPlayersUrl(userId),
+  return postApiV1UsersUserIdPlayersMutator<postApiV1UsersUserIdPlayersResponse>(getPostApiV1UsersUserIdPlayersUrl(userId),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(postOrPutPlayerApiModel)
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: postApiV1UsersUserIdPlayersResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as postApiV1UsersUserIdPlayersResponse
-}
+);}
 
 
 
@@ -562,15 +558,15 @@ export const postApiV1UsersUserIdPlayers = async (userId: string,
 export const getPostApiV1UsersUserIdPlayersMutationKey = () => ['postApiV1UsersUserIdPlayers'] as const;
 
 export const getPostApiV1UsersUserIdPlayersMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1UsersUserIdPlayers>>, TError,PostApiV1UsersUserIdPlayersMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1UsersUserIdPlayers>>, TError,PostApiV1UsersUserIdPlayersMutationVariables, TContext>, request?: SecondParameter<typeof postApiV1UsersUserIdPlayersMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postApiV1UsersUserIdPlayers>>, TError,PostApiV1UsersUserIdPlayersMutationVariables, TContext> => {
 
 const mutationKey = getPostApiV1UsersUserIdPlayersMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -578,7 +574,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof postApiV1UsersUserIdPlayers>>, PostApiV1UsersUserIdPlayersMutationVariables> = (props) => {
           const {userId,data} = props ?? {};
 
-          return  postApiV1UsersUserIdPlayers(userId,data,fetchOptions)
+          return  postApiV1UsersUserIdPlayers(userId,data,requestOptions)
         }
 
 
@@ -594,7 +590,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type PostApiV1UsersUserIdPlayersMutationVariables = {userId: string;data: PostOrPutPlayerApiModel}
 
     export const usePostApiV1UsersUserIdPlayers = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1UsersUserIdPlayers>>, TError,PostApiV1UsersUserIdPlayersMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1UsersUserIdPlayers>>, TError,PostApiV1UsersUserIdPlayersMutationVariables, TContext>, request?: SecondParameter<typeof postApiV1UsersUserIdPlayersMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postApiV1UsersUserIdPlayers>>,
         TError,

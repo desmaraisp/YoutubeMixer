@@ -12,6 +12,7 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   MutationFunction,
   QueryClient,
   QueryFunction,
@@ -28,7 +29,11 @@ import type {
   PutPlayerProgressApiModel
 } from '../model';
 
+import getApiV1PlayersPlayerIdPlayerProgressMutator from '../../features/auth/authorized-fetch';
+import putApiV1PlayersPlayerIdPlayerProgressMutator from '../../features/auth/authorized-fetch';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
@@ -97,23 +102,16 @@ export const getGetApiV1PlayersPlayerIdPlayerProgressUrl = (playerId: string,) =
   return `/api/v1/players/${playerId}/player-progress`
 }
 
-export const getApiV1PlayersPlayerIdPlayerProgress = async (playerId: string, options?: RequestInit): Promise<getApiV1PlayersPlayerIdPlayerProgressResponse> => {
+export const getApiV1PlayersPlayerIdPlayerProgress = async (playerId: string, options?: Parameters<typeof getApiV1PlayersPlayerIdPlayerProgressMutator>[1]): Promise<getApiV1PlayersPlayerIdPlayerProgressResponse> => {
 
-  const res = await fetch(getGetApiV1PlayersPlayerIdPlayerProgressUrl(playerId),
+  return getApiV1PlayersPlayerIdPlayerProgressMutator<getApiV1PlayersPlayerIdPlayerProgressResponse>(getGetApiV1PlayersPlayerIdPlayerProgressUrl(playerId),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getApiV1PlayersPlayerIdPlayerProgressResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as getApiV1PlayersPlayerIdPlayerProgressResponse
-}
+);}
 
 
 
@@ -126,16 +124,16 @@ export const getGetApiV1PlayersPlayerIdPlayerProgressQueryKey = (playerId: strin
     }
 
 
-export const getGetApiV1PlayersPlayerIdPlayerProgressQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError = unknown>(playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError, TData>>, fetch?: RequestInit}
+export const getGetApiV1PlayersPlayerIdPlayerProgressQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError = unknown>(playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlayersPlayerIdPlayerProgressMutator>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiV1PlayersPlayerIdPlayerProgressQueryKey(playerId);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>> = ({ signal }) => getApiV1PlayersPlayerIdPlayerProgress(playerId, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>> = ({ signal }) => getApiV1PlayersPlayerIdPlayerProgress(playerId, { signal, ...requestOptions });
 
 
 
@@ -155,7 +153,7 @@ export function useGetApiV1PlayersPlayerIdPlayerProgress<TData = Awaited<ReturnT
           TError,
           Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1PlayersPlayerIdPlayerProgressMutator>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1PlayersPlayerIdPlayerProgress<TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError = unknown>(
@@ -165,15 +163,15 @@ export function useGetApiV1PlayersPlayerIdPlayerProgress<TData = Awaited<ReturnT
           TError,
           Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1PlayersPlayerIdPlayerProgressMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1PlayersPlayerIdPlayerProgress<TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError = unknown>(
- playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError, TData>>, fetch?: RequestInit}
+ playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlayersPlayerIdPlayerProgressMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1PlayersPlayerIdPlayerProgress<TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError = unknown>(
- playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError, TData>>, fetch?: RequestInit}
+ playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdPlayerProgress>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlayersPlayerIdPlayerProgressMutator>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -185,6 +183,17 @@ export function useGetApiV1PlayersPlayerIdPlayerProgress<TData = Awaited<ReturnT
 }
 
 
+/**
+ * @summary Invalidates the {@link useGetApiV1PlayersPlayerIdPlayerProgress} query
+ */
+export const invalidateGetApiV1PlayersPlayerIdPlayerProgress = async (
+ queryClient: QueryClient, playerId: string, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetApiV1PlayersPlayerIdPlayerProgressQueryKey(playerId) }, options);
+
+  return queryClient;
+}
 
 
 
@@ -220,23 +229,16 @@ export const getPutApiV1PlayersPlayerIdPlayerProgressUrl = (playerId: string,) =
 }
 
 export const putApiV1PlayersPlayerIdPlayerProgress = async (playerId: string,
-    putPlayerProgressApiModel: PutPlayerProgressApiModel, options?: RequestInit): Promise<putApiV1PlayersPlayerIdPlayerProgressResponse> => {
+    putPlayerProgressApiModel: PutPlayerProgressApiModel, options?: Parameters<typeof putApiV1PlayersPlayerIdPlayerProgressMutator>[1]): Promise<putApiV1PlayersPlayerIdPlayerProgressResponse> => {
 
-  const res = await fetch(getPutApiV1PlayersPlayerIdPlayerProgressUrl(playerId),
+  return putApiV1PlayersPlayerIdPlayerProgressMutator<putApiV1PlayersPlayerIdPlayerProgressResponse>(getPutApiV1PlayersPlayerIdPlayerProgressUrl(playerId),
   {
     ...options,
     method: 'PUT',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(putPlayerProgressApiModel)
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: putApiV1PlayersPlayerIdPlayerProgressResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as putApiV1PlayersPlayerIdPlayerProgressResponse
-}
+);}
 
 
 
@@ -245,15 +247,15 @@ export const putApiV1PlayersPlayerIdPlayerProgress = async (playerId: string,
 export const getPutApiV1PlayersPlayerIdPlayerProgressMutationKey = () => ['putApiV1PlayersPlayerIdPlayerProgress'] as const;
 
 export const getPutApiV1PlayersPlayerIdPlayerProgressMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlayersPlayerIdPlayerProgress>>, TError,PutApiV1PlayersPlayerIdPlayerProgressMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlayersPlayerIdPlayerProgress>>, TError,PutApiV1PlayersPlayerIdPlayerProgressMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1PlayersPlayerIdPlayerProgressMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlayersPlayerIdPlayerProgress>>, TError,PutApiV1PlayersPlayerIdPlayerProgressMutationVariables, TContext> => {
 
 const mutationKey = getPutApiV1PlayersPlayerIdPlayerProgressMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -261,7 +263,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiV1PlayersPlayerIdPlayerProgress>>, PutApiV1PlayersPlayerIdPlayerProgressMutationVariables> = (props) => {
           const {playerId,data} = props ?? {};
 
-          return  putApiV1PlayersPlayerIdPlayerProgress(playerId,data,fetchOptions)
+          return  putApiV1PlayersPlayerIdPlayerProgress(playerId,data,requestOptions)
         }
 
 
@@ -277,7 +279,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type PutApiV1PlayersPlayerIdPlayerProgressMutationVariables = {playerId: string;data: PutPlayerProgressApiModel}
 
     export const usePutApiV1PlayersPlayerIdPlayerProgress = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlayersPlayerIdPlayerProgress>>, TError,PutApiV1PlayersPlayerIdPlayerProgressMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlayersPlayerIdPlayerProgress>>, TError,PutApiV1PlayersPlayerIdPlayerProgressMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1PlayersPlayerIdPlayerProgressMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putApiV1PlayersPlayerIdPlayerProgress>>,
         TError,
