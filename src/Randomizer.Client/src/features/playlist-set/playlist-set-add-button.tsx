@@ -10,7 +10,7 @@ export function PlaylistSetAddButton() {
 
 	return (<Popover opened={opened} onChange={set}>
 		<Popover.Target>
-			<ActionIcon onClick={() => toggle()} variant="transparent" title={title} aria-label={title}>
+			<ActionIcon onClick={() => toggle()} variant="subtle" title={title} aria-label={title}>
 				<FontAwesomeIcon icon={faPlus} />
 			</ActionIcon>
 		</Popover.Target>
