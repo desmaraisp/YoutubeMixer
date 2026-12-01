@@ -109,10 +109,25 @@ export type getApiV1RemotePlaylistsResponse404TextJson = {
   status: 404
 }
 
+export type getApiV1RemotePlaylistsResponse500TextPlain = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type getApiV1RemotePlaylistsResponse500ApplicationJson = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type getApiV1RemotePlaylistsResponse500TextJson = {
+  data: ProblemDetails
+  status: 500
+}
+
 export type getApiV1RemotePlaylistsResponseSuccess = (getApiV1RemotePlaylistsResponse200TextPlain | getApiV1RemotePlaylistsResponse200ApplicationJson | getApiV1RemotePlaylistsResponse200TextJson) & {
   headers: Headers;
 };
-export type getApiV1RemotePlaylistsResponseError = (getApiV1RemotePlaylistsResponse400TextPlain | getApiV1RemotePlaylistsResponse400ApplicationJson | getApiV1RemotePlaylistsResponse400TextJson | getApiV1RemotePlaylistsResponse401TextPlain | getApiV1RemotePlaylistsResponse401ApplicationJson | getApiV1RemotePlaylistsResponse401TextJson | getApiV1RemotePlaylistsResponse404TextPlain | getApiV1RemotePlaylistsResponse404ApplicationJson | getApiV1RemotePlaylistsResponse404TextJson) & {
+export type getApiV1RemotePlaylistsResponseError = (getApiV1RemotePlaylistsResponse400TextPlain | getApiV1RemotePlaylistsResponse400ApplicationJson | getApiV1RemotePlaylistsResponse400TextJson | getApiV1RemotePlaylistsResponse401TextPlain | getApiV1RemotePlaylistsResponse401ApplicationJson | getApiV1RemotePlaylistsResponse401TextJson | getApiV1RemotePlaylistsResponse404TextPlain | getApiV1RemotePlaylistsResponse404ApplicationJson | getApiV1RemotePlaylistsResponse404TextJson | getApiV1RemotePlaylistsResponse500TextPlain | getApiV1RemotePlaylistsResponse500ApplicationJson | getApiV1RemotePlaylistsResponse500TextJson) & {
   headers: Headers;
 };
 

@@ -17,6 +17,7 @@ public class RemotePlaylistsApiController(IRemotePlaylistsServiceResolver servic
 	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 404)]
+	[ProducesResponseType(typeof(ProblemDetails), 500)]
 	public async Task<ActionResult<GetRemotePlaylistApiModel>> GetRemotePlaylistContents(string playlistId, MusicProvider musicProvider)
 	{
 		var res = await serviceResolver.GetService(musicProvider)
