@@ -1,6 +1,5 @@
 import { ActionIcon } from "@mantine/core";
 import { invalidateGetApiV1UsersUserIdLocalPlaylists, useDeleteApiV1UsersUserIdLocalPlaylistsPlaylistId } from "../../gen";
-import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -21,14 +20,7 @@ export function PlaylistDeleteButton({ playlist }: { playlist: GetLocalPlaylistM
 		}, {
 			onSuccess: async () => {
 				await invalidateGetApiV1UsersUserIdLocalPlaylists(queryClient, auth?.user?.uid ?? '');
-			},
-			onError(error) {
-				notifications.show({
-					title: 'Something went wrong,',
-					message: error.title,
-					color: 'red'
-				});
-			},
+			}
 		});
 	}}>
 		<FontAwesomeIcon
