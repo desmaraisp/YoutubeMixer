@@ -4,6 +4,7 @@ import { useForm } from "@mantine/form"
 import { auth } from "../firebase-auth"
 import { notifications } from "@mantine/notifications"
 import { useDisclosure } from "@mantine/hooks"
+import { ShowError } from "../../error-handler/error-handler"
 
 
 type FormType = {
@@ -30,12 +31,7 @@ export function ForgotPasswordForm() {
 			})
 		}
 		catch (e) {
-			console.error(e)
-			notifications.show({
-				title: 'Something went wrong',
-				message: e instanceof Error ? e.message : 'Unknown error',
-				color: 'red',
-			})
+			ShowError(e)
 		}
 
 	}

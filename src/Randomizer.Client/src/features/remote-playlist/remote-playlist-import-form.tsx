@@ -4,10 +4,10 @@ import { MusicProvider, type GetRemotePlaylistApiModel, type PlaylistTrackApiMod
 import { getApiV1RemotePlaylists, invalidateGetApiV1UsersUserIdLocalPlaylists, usePostApiV1UsersUserIdLocalPlaylists } from "../../gen";
 import { useState } from "react";
 import { useAuth } from "../auth/auth-provider";
-import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
 import { GetApiV1RemotePlaylistsQueryParams } from "../../gen/zod";
 import { z } from 'zod'
+import { ShowError } from "../error-handler/error-handler";
 type RemotePlaylistModel = z.infer<typeof GetApiV1RemotePlaylistsQueryParams>
 
 
@@ -42,11 +42,7 @@ export function RemotePlaylistImportForm() {
 				return
 			}
 
-			notifications.show({
-				title: 'Something went wrong.',
-				message: problemDetails.data.title ?? '',
-				color: "red"
-			})
+			ShowError(e)
 		}
 	}
 

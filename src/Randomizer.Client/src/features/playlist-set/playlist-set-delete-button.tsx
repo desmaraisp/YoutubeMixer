@@ -6,25 +6,26 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { GetPlaylistSetApiModel } from "../../gen/model";
 import { useAuth } from "../auth/auth-provider";
 
-export function PlaylistSetDeleteButton({ playlistSet: playlist }: { playlistSet: GetPlaylistSetApiModel }) {
+export function PlaylistSetDeleteButton({ playlistSet, callback }: { playlistSet: GetPlaylistSetApiModel, callback?: () => Promise<void> }) {
 	const mutator = useDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetId();
 	const auth = useAuth();
 	const queryClient = useQueryClient()
-	const title = `Delete playlist set '${playlist.playlistSetName}'`
+	const title = `Delete playlist set '${playlistSet.playlistSetName}'`
 
 
 	return <ActionIcon loading={mutator.isPending} variant="subtle" aria-label={title} title={title} onClick={async () => {
-		mutator.mutate({
-			playlistSetId: playlist.playlistSetId,
+		await mutator.mutateAsync({
+			playlistSetId: playlistSet.playlistSetId,
 			userId: auth?.user?.uid ?? ""
 		}, {
 			onSuccess: async () => {
 				await invalidateGetApiV1UsersUserIdPlaylistSets(queryClient, auth?.user?.uid ?? '');
+				if (callback) callback()
 			}
 		});
 	}}>
-		<FontAwesomeIcon
-			icon={faTrash} />
-	</ActionIcon>;
+		<FontAwesomeIcon icon={faTrash} />
+	</ActionIcon>
+
 }
 

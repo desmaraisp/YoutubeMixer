@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,6 +14,40 @@ namespace Randomizer.Api.Features.PlaylistSetsApi;
 [Route("api/v1/users/{userId}/playlist-sets")]
 public class PlaylistSetsApiController(RandomizerContext dbContext) : ControllerBase
 {
+	private readonly Expression<Func<PlaylistSet, GetPlaylistSetApiModel>> playlistSetProjection = (x) => new GetPlaylistSetApiModel
+	{
+		Playlists = x.PlaylistSetPlaylistMappings.Select(x => new PlaylistMetadata
+		{
+			PlaylistType = x.Playlist.PlaylistType,
+			PlaylistName = x.Playlist.PlaylistName,
+			RemotePlaylistId = x.Playlist.RemotePlaylistId,
+			TrackCount = x.Playlist.TrackCount,
+			PlaylistId = x.PlaylistId
+		}).ToList(),
+		PlaylistSetId = x.PlaylistSetId,
+		PlaylistSetName = x.PlaylistSetName
+	};
+
+	[HttpGet("{playlistSetId:Guid}")]
+	[ProducesResponseType(typeof(GetPlaylistSetApiModel), 200)]
+	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
+	[ProducesResponseType(typeof(ProblemDetails), 401)]
+	[ProducesResponseType(typeof(ProblemDetails), 404)]
+	[ProducesResponseType(typeof(ProblemDetails), 500)]
+	public async Task<IActionResult> GetPlaylistSet([FromRoute] string userId, [FromRoute] Guid playlistSetId)
+	{
+		var res = await dbContext.PlaylistSets.Where(x => x.UserId == userId && x.PlaylistSetId == playlistSetId)
+						.Select(playlistSetProjection)
+						.SingleOrDefaultAsync(HttpContext.RequestAborted);
+
+		if(res == null)
+		{
+			return NotFound();
+		}
+
+		return Ok(res);
+	}
+
 	[HttpGet]
 	[ProducesResponseType(typeof(List<GetPlaylistSetApiModel>), 200)]
 	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
@@ -20,19 +55,9 @@ public class PlaylistSetsApiController(RandomizerContext dbContext) : Controller
 	[ProducesResponseType(typeof(ProblemDetails), 500)]
 	public async Task<IActionResult> GetPlaylistSets([FromRoute] string userId)
 	{
-		var res = await dbContext.PlaylistSets.Where(x => x.UserId == userId).Select(x => new GetPlaylistSetApiModel
-		{
-			Playlists = x.PlaylistSetPlaylistMappings.Select(x => new PlaylistMetadata
-			{
-				PlaylistType = x.Playlist.PlaylistType,
-				PlaylistName = x.Playlist.PlaylistName,
-				RemotePlaylistId = x.Playlist.RemotePlaylistId,
-				TrackCount = x.Playlist.TrackCount,
-				PlaylistId = x.PlaylistId
-			}).ToList(),
-			PlaylistSetId = x.PlaylistSetId,
-			PlaylistSetName = x.PlaylistSetName
-		}).ToListAsync(HttpContext.RequestAborted);
+		var res = await dbContext.PlaylistSets.Where(x => x.UserId == userId)
+				.Select(playlistSetProjection)
+				.ToListAsync(HttpContext.RequestAborted);
 
 		return Ok(res);
 	}

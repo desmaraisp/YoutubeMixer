@@ -3,6 +3,7 @@ import { defineConfig } from 'orval';
 export default defineConfig({
 	randomizer: {
 		output: {
+			clean: true,
 			mode: 'tags-split',
 			target: 'src/gen/randomizer.ts',
 			schemas: 'src/gen/model',
@@ -21,6 +22,7 @@ export default defineConfig({
 	},
 	randomizerValidator: {
 		output: {
+			clean: true,
 			mode: 'tags-split',
 			target: './src/gen/zod',
 			client: 'zod',

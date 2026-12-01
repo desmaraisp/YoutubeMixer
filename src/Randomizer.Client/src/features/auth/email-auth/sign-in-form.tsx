@@ -4,7 +4,7 @@ import { useForm } from "@mantine/form"
 import { auth } from "../firebase-auth"
 import { useRouter } from "@tanstack/react-router"
 import { FirebaseError } from "@firebase/app"
-import { notifications } from "@mantine/notifications"
+import { ShowError } from "../../error-handler/error-handler"
 
 
 type FormType = {
@@ -55,12 +55,7 @@ export function EmailSignIn() {
 				return
 			}
 
-			console.error(e)
-			notifications.show({
-				title: 'Something went wrong',
-				message: e instanceof Error ? e.message : 'Unknown error',
-				color: 'red',
-			})
+			ShowError(e)
 		}
 
 	}
