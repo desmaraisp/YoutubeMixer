@@ -1,6 +1,6 @@
 import { useForm } from "@mantine/form";
 import { useAuth } from "../auth/auth-provider";
-import type { PutPlaylistSetApiModel } from "../../gen/model";
+import type { UpdateOrCreatePlaylistSetApiModel } from "../../gen/model";
 import { Button, Card, Stack, TextInput } from "@mantine/core";
 import { invalidateGetApiV1UsersUserIdPlaylistSets, usePostApiV1UsersUserIdPlaylistSets } from "../../gen";
 import { useQueryClient } from "@tanstack/react-query";
@@ -9,7 +9,7 @@ export function PlaylistSetAddForm({ callback }: { callback: () => void }) {
 	const auth = useAuth()
 	const queryClient = useQueryClient()
 	const mutator = usePostApiV1UsersUserIdPlaylistSets()
-	const form = useForm<PutPlaylistSetApiModel>({
+	const form = useForm<UpdateOrCreatePlaylistSetApiModel>({
 		validate: {
 			name(value) {
 				if (!value || value.length === 0) {
@@ -19,7 +19,7 @@ export function PlaylistSetAddForm({ callback }: { callback: () => void }) {
 		}
 	})
 
-	const handler = async (values: PutPlaylistSetApiModel) => {
+	const handler = async (values: UpdateOrCreatePlaylistSetApiModel) => {
 		await mutator.mutateAsync({
 			data: {
 				name: values.name,
@@ -34,7 +34,7 @@ export function PlaylistSetAddForm({ callback }: { callback: () => void }) {
 		})
 	}
 
-	return <Card withBorder>
+	return <Card>
 		<form onSubmit={form.onSubmit(handler)}>
 			<Stack>
 				<TextInput label="Playlist set name" {...form.getInputProps('name')} />
