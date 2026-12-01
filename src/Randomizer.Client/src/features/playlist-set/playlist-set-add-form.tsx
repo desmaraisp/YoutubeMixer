@@ -11,7 +11,11 @@ export function PlaylistSetAddForm({ callback }: { callback: () => void }) {
 	const queryClient = useQueryClient()
 	const mutator = usePostApiV1UsersUserIdPlaylistSets()
 	const form = useForm<UpdateOrCreatePlaylistSetApiModel>({
-		validate: schemaResolver(PostApiV1UsersUserIdPlaylistSetsBody)
+		validate: schemaResolver(PostApiV1UsersUserIdPlaylistSetsBody),
+		initialValues: {
+			name: '',
+			playlists: []
+		}
 	})
 
 	const handler = async (values: UpdateOrCreatePlaylistSetApiModel) => {

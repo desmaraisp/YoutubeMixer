@@ -4,6 +4,7 @@ import { useAuth } from "../auth/auth-provider";
 import { notifications } from "@mantine/notifications";
 import { PlaylistSetAddButton } from "./playlist-set-add-button";
 import { PlaylistSetNameDisplay } from "./playlist-set-name-display";
+import { PlaylistSetDeleteButton } from "./playlist-set-delete-button";
 
 export function PlaylistSetsTable() {
 	const auth = useAuth()
@@ -47,7 +48,7 @@ export function PlaylistSetsTable() {
 							<Table.Td><Text size="xs" c='dimmed'>{PlaylistCountText(playlistSet.playlists.length)}</Text></Table.Td>
 							<Table.Td>
 								<Group preventGrowOverflow={false} wrap="nowrap" gap={15}>
-
+									<PlaylistSetDeleteButton playlistSet={playlistSet} />
 								</Group>
 							</Table.Td>
 						</Table.Tr>
