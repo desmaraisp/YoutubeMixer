@@ -14,6 +14,7 @@ public class RemotePlaylistsApiController(IRemotePlaylistsServiceResolver servic
 {
 	[HttpGet]
 	[ProducesResponseType(typeof(GetRemotePlaylistApiModel), 200)]
+	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 404)]
 	public async Task<ActionResult<GetRemotePlaylistApiModel>> GetRemotePlaylistContents(string playlistId, MusicProvider musicProvider)

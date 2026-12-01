@@ -15,14 +15,17 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 {
 	[HttpGet]
 	[ProducesResponseType(typeof(List<GetLocalPlaylistMetadataApiModel>), 200)]
+	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 500)]
 	public async Task<ActionResult<GetLocalPlaylistMetadataApiModel>> GetLocalPlaylistsMetadata([FromRoute] string userId)
 	{
 		var res = await dbContext.Playlists.Where(x => x.UserId == userId).Select(x => new GetLocalPlaylistMetadataApiModel
 		{
+			PlaylistId = x.PlaylistId,
 			MusicProvider = x.PlaylistType,
 			PlaylistName = x.PlaylistName,
+			UsedByPlaylistSets = x.PlaylistSetPlaylistMappings.Count(),
 			RemotePlaylistId = x.RemotePlaylistId,
 			TrackCount = x.TrackCount
 		}).ToListAsync(HttpContext.RequestAborted);
@@ -32,6 +35,7 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 
 	[HttpDelete("{playlistId:Guid}")]
 	[ProducesResponseType(204)]
+	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 404)]
 	[ProducesResponseType(typeof(ProblemDetails), 500)]
@@ -47,9 +51,10 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 
 	[HttpPost]
 	[ProducesResponseType(201)]
+	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 500)]
-	public async Task<IActionResult> AddLocalPlaylist([FromRoute] string userId, [FromBody] PutLocalPlaylistApiModel payload)
+	public async Task<IActionResult> AddLocalPlaylist([FromRoute] string userId, [FromBody] UpdateLocalPlaylistApiModel payload)
 	{
 		dbContext.Playlists.Add(new Playlist
 		{
@@ -70,10 +75,11 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 
 	[HttpPut("{playlistId:Guid}")]
 	[ProducesResponseType(204)]
+	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 404)]
 	[ProducesResponseType(typeof(ProblemDetails), 500)]
-	public async Task<IActionResult> UpdateLocalPlaylist([FromRoute] string userId, [FromRoute] Guid playlistId, [FromBody] PutLocalPlaylistApiModel payload)
+	public async Task<IActionResult> UpdateLocalPlaylist([FromRoute] string userId, [FromRoute] Guid playlistId, [FromBody] UpdateLocalPlaylistApiModel payload)
 	{
 		var res = await dbContext.Playlists.Include(x => x.PlaylistTracks).Where(x => x.UserId == userId && x.PlaylistId == playlistId).SingleOrDefaultAsync(HttpContext.RequestAborted);
 		if(res == null)
