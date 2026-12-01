@@ -7,7 +7,7 @@ export const Route = createFileRoute('/forgot-password')({
 })
 
 
-export default function AuthPage() {
+function AuthPage() {
 	return (
 		<>
 			<ForgotPasswordForm />

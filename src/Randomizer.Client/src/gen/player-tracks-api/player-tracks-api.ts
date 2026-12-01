@@ -11,6 +11,7 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   QueryClient,
   QueryFunction,
   QueryKey,
@@ -23,7 +24,10 @@ import type {
   GetPlayerTracksApiModel
 } from '../model';
 
+import getApiV1PlayersPlayerIdTracksMutator from '../../features/auth/authorized-fetch';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 
@@ -72,23 +76,16 @@ export const getGetApiV1PlayersPlayerIdTracksUrl = (playerId: string,) => {
   return `/api/v1/players/${playerId}/tracks`
 }
 
-export const getApiV1PlayersPlayerIdTracks = async (playerId: string, options?: RequestInit): Promise<getApiV1PlayersPlayerIdTracksResponse> => {
+export const getApiV1PlayersPlayerIdTracks = async (playerId: string, options?: Parameters<typeof getApiV1PlayersPlayerIdTracksMutator>[1]): Promise<getApiV1PlayersPlayerIdTracksResponse> => {
 
-  const res = await fetch(getGetApiV1PlayersPlayerIdTracksUrl(playerId),
+  return getApiV1PlayersPlayerIdTracksMutator<getApiV1PlayersPlayerIdTracksResponse>(getGetApiV1PlayersPlayerIdTracksUrl(playerId),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getApiV1PlayersPlayerIdTracksResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as getApiV1PlayersPlayerIdTracksResponse
-}
+);}
 
 
 
@@ -101,16 +98,16 @@ export const getGetApiV1PlayersPlayerIdTracksQueryKey = (playerId: string,) => {
     }
 
 
-export const getGetApiV1PlayersPlayerIdTracksQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError = unknown>(playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError, TData>>, fetch?: RequestInit}
+export const getGetApiV1PlayersPlayerIdTracksQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError = unknown>(playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlayersPlayerIdTracksMutator>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiV1PlayersPlayerIdTracksQueryKey(playerId);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>> = ({ signal }) => getApiV1PlayersPlayerIdTracks(playerId, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>> = ({ signal }) => getApiV1PlayersPlayerIdTracks(playerId, { signal, ...requestOptions });
 
 
 
@@ -130,7 +127,7 @@ export function useGetApiV1PlayersPlayerIdTracks<TData = Awaited<ReturnType<type
           TError,
           Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1PlayersPlayerIdTracksMutator>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1PlayersPlayerIdTracks<TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError = unknown>(
@@ -140,15 +137,15 @@ export function useGetApiV1PlayersPlayerIdTracks<TData = Awaited<ReturnType<type
           TError,
           Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1PlayersPlayerIdTracksMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1PlayersPlayerIdTracks<TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError = unknown>(
- playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError, TData>>, fetch?: RequestInit}
+ playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlayersPlayerIdTracksMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1PlayersPlayerIdTracks<TData = Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError = unknown>(
- playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError, TData>>, fetch?: RequestInit}
+ playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1PlayersPlayerIdTracks>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlayersPlayerIdTracksMutator>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -160,6 +157,17 @@ export function useGetApiV1PlayersPlayerIdTracks<TData = Awaited<ReturnType<type
 }
 
 
+/**
+ * @summary Invalidates the {@link useGetApiV1PlayersPlayerIdTracks} query
+ */
+export const invalidateGetApiV1PlayersPlayerIdTracks = async (
+ queryClient: QueryClient, playerId: string, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetApiV1PlayersPlayerIdTracksQueryKey(playerId) }, options);
+
+  return queryClient;
+}
 
 
 

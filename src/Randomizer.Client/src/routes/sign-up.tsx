@@ -7,7 +7,7 @@ export const Route = createFileRoute('/sign-up')({
 })
 
 
-export default function AuthPage() {
+function AuthPage() {
 	return (
 		<>
 			{/* <SocialAuth /> */}

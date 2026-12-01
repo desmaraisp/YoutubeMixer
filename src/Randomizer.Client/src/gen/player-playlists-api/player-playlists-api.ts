@@ -12,6 +12,7 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   MutationFunction,
   QueryClient,
   QueryFunction,
@@ -29,7 +30,13 @@ import type {
   PostOrPutPlaylistsApiModel
 } from '../model';
 
+import getApiV1PlaylistsMutator from '../../features/auth/authorized-fetch';
+import postApiV1PlaylistsMutator from '../../features/auth/authorized-fetch';
+import putApiV1PlaylistsPlaylistIdMutator from '../../features/auth/authorized-fetch';
+import deleteApiV1PlaylistsPlayerPlaylistIdMutator from '../../features/auth/authorized-fetch';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
@@ -105,23 +112,16 @@ export const getGetApiV1PlaylistsUrl = (params?: GetApiV1PlaylistsParams,) => {
   return stringifiedParams.length > 0 ? `/api/v1/playlists?${stringifiedParams}` : `/api/v1/playlists`
 }
 
-export const getApiV1Playlists = async (params?: GetApiV1PlaylistsParams, options?: RequestInit): Promise<getApiV1PlaylistsResponse> => {
+export const getApiV1Playlists = async (params?: GetApiV1PlaylistsParams, options?: Parameters<typeof getApiV1PlaylistsMutator>[1]): Promise<getApiV1PlaylistsResponse> => {
 
-  const res = await fetch(getGetApiV1PlaylistsUrl(params),
+  return getApiV1PlaylistsMutator<getApiV1PlaylistsResponse>(getGetApiV1PlaylistsUrl(params),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getApiV1PlaylistsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
-  return { data, status: res.status, headers: res.headers } as getApiV1PlaylistsResponse
-}
+);}
 
 
 
@@ -134,16 +134,16 @@ export const getGetApiV1PlaylistsQueryKey = (params?: GetApiV1PlaylistsParams,) 
     }
 
 
-export const getGetApiV1PlaylistsQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1Playlists>>, TError = unknown>(params?: GetApiV1PlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1Playlists>>, TError, TData>>, fetch?: RequestInit}
+export const getGetApiV1PlaylistsQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1Playlists>>, TError = unknown>(params?: GetApiV1PlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1Playlists>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlaylistsMutator>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiV1PlaylistsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1Playlists>>> = ({ signal }) => getApiV1Playlists(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1Playlists>>> = ({ signal }) => getApiV1Playlists(params, { signal, ...requestOptions });
 
 
 
@@ -163,7 +163,7 @@ export function useGetApiV1Playlists<TData = Awaited<ReturnType<typeof getApiV1P
           TError,
           Awaited<ReturnType<typeof getApiV1Playlists>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1PlaylistsMutator>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1Playlists<TData = Awaited<ReturnType<typeof getApiV1Playlists>>, TError = unknown>(
@@ -173,15 +173,15 @@ export function useGetApiV1Playlists<TData = Awaited<ReturnType<typeof getApiV1P
           TError,
           Awaited<ReturnType<typeof getApiV1Playlists>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof getApiV1PlaylistsMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1Playlists<TData = Awaited<ReturnType<typeof getApiV1Playlists>>, TError = unknown>(
- params?: GetApiV1PlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1Playlists>>, TError, TData>>, fetch?: RequestInit}
+ params?: GetApiV1PlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1Playlists>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlaylistsMutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1Playlists<TData = Awaited<ReturnType<typeof getApiV1Playlists>>, TError = unknown>(
- params?: GetApiV1PlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1Playlists>>, TError, TData>>, fetch?: RequestInit}
+ params?: GetApiV1PlaylistsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1Playlists>>, TError, TData>>, request?: SecondParameter<typeof getApiV1PlaylistsMutator>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -193,6 +193,17 @@ export function useGetApiV1Playlists<TData = Awaited<ReturnType<typeof getApiV1P
 }
 
 
+/**
+ * @summary Invalidates the {@link useGetApiV1Playlists} query
+ */
+export const invalidateGetApiV1Playlists = async (
+ queryClient: QueryClient, params?: GetApiV1PlaylistsParams, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetApiV1PlaylistsQueryKey(params) }, options);
+
+  return queryClient;
+}
 
 
 
@@ -217,23 +228,16 @@ export const getPostApiV1PlaylistsUrl = () => {
   return `/api/v1/playlists`
 }
 
-export const postApiV1Playlists = async (postOrPutPlaylistsApiModel: PostOrPutPlaylistsApiModel, options?: RequestInit): Promise<postApiV1PlaylistsResponse> => {
+export const postApiV1Playlists = async (postOrPutPlaylistsApiModel: PostOrPutPlaylistsApiModel, options?: Parameters<typeof postApiV1PlaylistsMutator>[1]): Promise<postApiV1PlaylistsResponse> => {
 
-  const res = await fetch(getPostApiV1PlaylistsUrl(),
+  return postApiV1PlaylistsMutator<postApiV1PlaylistsResponse>(getPostApiV1PlaylistsUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(postOrPutPlaylistsApiModel)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: postApiV1PlaylistsResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as postApiV1PlaylistsResponse
-}
+);}
 
 
 
@@ -242,15 +246,15 @@ export const postApiV1Playlists = async (postOrPutPlaylistsApiModel: PostOrPutPl
 export const getPostApiV1PlaylistsMutationKey = () => ['postApiV1Playlists'] as const;
 
 export const getPostApiV1PlaylistsMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1Playlists>>, TError,PostApiV1PlaylistsMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1Playlists>>, TError,PostApiV1PlaylistsMutationVariables, TContext>, request?: SecondParameter<typeof postApiV1PlaylistsMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postApiV1Playlists>>, TError,PostApiV1PlaylistsMutationVariables, TContext> => {
 
 const mutationKey = getPostApiV1PlaylistsMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -258,7 +262,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof postApiV1Playlists>>, PostApiV1PlaylistsMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postApiV1Playlists(data,fetchOptions)
+          return  postApiV1Playlists(data,requestOptions)
         }
 
 
@@ -274,7 +278,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type PostApiV1PlaylistsMutationVariables = {data: PostOrPutPlaylistsApiModel}
 
     export const usePostApiV1Playlists = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1Playlists>>, TError,PostApiV1PlaylistsMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiV1Playlists>>, TError,PostApiV1PlaylistsMutationVariables, TContext>, request?: SecondParameter<typeof postApiV1PlaylistsMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postApiV1Playlists>>,
         TError,
@@ -304,23 +308,16 @@ export const getPutApiV1PlaylistsPlaylistIdUrl = (playlistId: string,) => {
 }
 
 export const putApiV1PlaylistsPlaylistId = async (playlistId: string,
-    postOrPutPlaylistsApiModel: PostOrPutPlaylistsApiModel, options?: RequestInit): Promise<putApiV1PlaylistsPlaylistIdResponse> => {
+    postOrPutPlaylistsApiModel: PostOrPutPlaylistsApiModel, options?: Parameters<typeof putApiV1PlaylistsPlaylistIdMutator>[1]): Promise<putApiV1PlaylistsPlaylistIdResponse> => {
 
-  const res = await fetch(getPutApiV1PlaylistsPlaylistIdUrl(playlistId),
+  return putApiV1PlaylistsPlaylistIdMutator<putApiV1PlaylistsPlaylistIdResponse>(getPutApiV1PlaylistsPlaylistIdUrl(playlistId),
   {
     ...options,
     method: 'PUT',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(postOrPutPlaylistsApiModel)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: putApiV1PlaylistsPlaylistIdResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as putApiV1PlaylistsPlaylistIdResponse
-}
+);}
 
 
 
@@ -329,15 +326,15 @@ export const putApiV1PlaylistsPlaylistId = async (playlistId: string,
 export const getPutApiV1PlaylistsPlaylistIdMutationKey = () => ['putApiV1PlaylistsPlaylistId'] as const;
 
 export const getPutApiV1PlaylistsPlaylistIdMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlaylistsPlaylistId>>, TError,PutApiV1PlaylistsPlaylistIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlaylistsPlaylistId>>, TError,PutApiV1PlaylistsPlaylistIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1PlaylistsPlaylistIdMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlaylistsPlaylistId>>, TError,PutApiV1PlaylistsPlaylistIdMutationVariables, TContext> => {
 
 const mutationKey = getPutApiV1PlaylistsPlaylistIdMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -345,7 +342,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiV1PlaylistsPlaylistId>>, PutApiV1PlaylistsPlaylistIdMutationVariables> = (props) => {
           const {playlistId,data} = props ?? {};
 
-          return  putApiV1PlaylistsPlaylistId(playlistId,data,fetchOptions)
+          return  putApiV1PlaylistsPlaylistId(playlistId,data,requestOptions)
         }
 
 
@@ -361,7 +358,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type PutApiV1PlaylistsPlaylistIdMutationVariables = {playlistId: string;data: PostOrPutPlaylistsApiModel}
 
     export const usePutApiV1PlaylistsPlaylistId = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlaylistsPlaylistId>>, TError,PutApiV1PlaylistsPlaylistIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1PlaylistsPlaylistId>>, TError,PutApiV1PlaylistsPlaylistIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1PlaylistsPlaylistIdMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putApiV1PlaylistsPlaylistId>>,
         TError,
@@ -390,23 +387,16 @@ export const getDeleteApiV1PlaylistsPlayerPlaylistIdUrl = (playerPlaylistId: str
   return `/api/v1/playlists/${playerPlaylistId}`
 }
 
-export const deleteApiV1PlaylistsPlayerPlaylistId = async (playerPlaylistId: string, options?: RequestInit): Promise<deleteApiV1PlaylistsPlayerPlaylistIdResponse> => {
+export const deleteApiV1PlaylistsPlayerPlaylistId = async (playerPlaylistId: string, options?: Parameters<typeof deleteApiV1PlaylistsPlayerPlaylistIdMutator>[1]): Promise<deleteApiV1PlaylistsPlayerPlaylistIdResponse> => {
 
-  const res = await fetch(getDeleteApiV1PlaylistsPlayerPlaylistIdUrl(playerPlaylistId),
+  return deleteApiV1PlaylistsPlayerPlaylistIdMutator<deleteApiV1PlaylistsPlayerPlaylistIdResponse>(getDeleteApiV1PlaylistsPlayerPlaylistIdUrl(playerPlaylistId),
   {
     ...options,
     method: 'DELETE'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: deleteApiV1PlaylistsPlayerPlaylistIdResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteApiV1PlaylistsPlayerPlaylistIdResponse
-}
+);}
 
 
 
@@ -415,15 +405,15 @@ export const deleteApiV1PlaylistsPlayerPlaylistId = async (playerPlaylistId: str
 export const getDeleteApiV1PlaylistsPlayerPlaylistIdMutationKey = () => ['deleteApiV1PlaylistsPlayerPlaylistId'] as const;
 
 export const getDeleteApiV1PlaylistsPlayerPlaylistIdMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1PlaylistsPlayerPlaylistId>>, TError,DeleteApiV1PlaylistsPlayerPlaylistIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1PlaylistsPlayerPlaylistId>>, TError,DeleteApiV1PlaylistsPlayerPlaylistIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1PlaylistsPlayerPlaylistIdMutator>}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1PlaylistsPlayerPlaylistId>>, TError,DeleteApiV1PlaylistsPlayerPlaylistIdMutationVariables, TContext> => {
 
 const mutationKey = getDeleteApiV1PlaylistsPlayerPlaylistIdMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -431,7 +421,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteApiV1PlaylistsPlayerPlaylistId>>, DeleteApiV1PlaylistsPlayerPlaylistIdMutationVariables> = (props) => {
           const {playerPlaylistId} = props ?? {};
 
-          return  deleteApiV1PlaylistsPlayerPlaylistId(playerPlaylistId,fetchOptions)
+          return  deleteApiV1PlaylistsPlayerPlaylistId(playerPlaylistId,requestOptions)
         }
 
 
@@ -447,7 +437,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type DeleteApiV1PlaylistsPlayerPlaylistIdMutationVariables = {playerPlaylistId: string}
 
     export const useDeleteApiV1PlaylistsPlayerPlaylistId = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1PlaylistsPlayerPlaylistId>>, TError,DeleteApiV1PlaylistsPlayerPlaylistIdMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1PlaylistsPlayerPlaylistId>>, TError,DeleteApiV1PlaylistsPlayerPlaylistIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1PlaylistsPlayerPlaylistIdMutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteApiV1PlaylistsPlayerPlaylistId>>,
         TError,

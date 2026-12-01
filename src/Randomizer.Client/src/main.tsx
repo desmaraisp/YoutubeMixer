@@ -7,11 +7,12 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 import { AuthProviderContext, useAuth } from './features/auth/auth-provider'
 import { Anchor, createTheme, Loader, MantineProvider } from '@mantine/core'
-
+import { type ProblemDetails, type ValidationProblemDetails } from './gen/model'
 import '@fortawesome/fontawesome-svg-core/styles.css'
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
-import { Notifications } from '@mantine/notifications'
+import { notifications, Notifications } from '@mantine/notifications'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 const router = createRouter({
 	routeTree,
@@ -38,13 +39,40 @@ const theme = createTheme({
 	},
 });
 
+const queryClient = new QueryClient({
+	defaultOptions: {
+		mutations: {
+			onError(error) {
+				let message = null
+				const validationProblemDetails = error as unknown as { status: number, data: ValidationProblemDetails }
+				if (validationProblemDetails.data.errors) {
+					message = validationProblemDetails.data.title
+				}
+
+				const problemDetails = error as unknown as { status: number, data: ProblemDetails }
+				if (problemDetails.data.detail) {
+					message = problemDetails.data.detail
+				}
+
+				notifications.show({
+					title: 'Something went wrong',
+					message: message,
+					color: 'red'
+				})
+			},
+		}
+	}
+})
+
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>
 		<AuthProviderContext>
-			<MantineProvider theme={theme}>
-				<Notifications />
-				<CustomRouterProvider />
-			</MantineProvider>
+			<QueryClientProvider client={queryClient}>
+				<MantineProvider theme={theme}>
+					<Notifications />
+					<CustomRouterProvider />
+				</MantineProvider>
+			</QueryClientProvider>
 		</AuthProviderContext>
 	</StrictMode>,
 )
