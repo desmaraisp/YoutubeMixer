@@ -7,6 +7,6 @@
 import type { MusicProvider } from './musicProvider';
 
 export type GetApiV1RemotePlaylistsParams = {
-  playlistId?: string;
-  musicProvider?: MusicProvider;
+  playlistId: string;
+  musicProvider: MusicProvider;
 };
