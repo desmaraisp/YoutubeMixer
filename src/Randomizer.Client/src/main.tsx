@@ -51,7 +51,7 @@ const queryClient = new QueryClient({
 
 				const problemDetails = error as unknown as { status: number, data: ProblemDetails }
 				if (problemDetails.data.detail) {
-					message = problemDetails.data.detail
+					message = problemDetails.data.detail ?? problemDetails.data.title
 				}
 
 				notifications.show({

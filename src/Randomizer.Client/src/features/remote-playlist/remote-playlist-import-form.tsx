@@ -1,7 +1,7 @@
 import { schemaResolver, useForm } from "@mantine/form";
 import { Text, Button, Card, Select, Stack, TextInput } from "@mantine/core";
 import { RemotePlaylistSchema, type RemotePlaylistModel } from "./remote-playlist-schema";
-import { MusicProvider, type GetRemotePlaylistApiModel, type PlaylistTrackApiModel } from "../../gen/model";
+import { MusicProvider, type GetRemotePlaylistApiModel, type PlaylistTrackApiModel, type ProblemDetails } from "../../gen/model";
 import { getApiV1RemotePlaylists, invalidateGetApiV1UsersUserIdLocalPlaylists, usePostApiV1UsersUserIdLocalPlaylists } from "../../gen";
 import { useState } from "react";
 import { useAuth } from "../auth/auth-provider";
@@ -23,25 +23,29 @@ export function RemotePlaylistImportForm() {
 		}
 	})
 	const fetchFormHandler = async (data: RemotePlaylistModel) => {
-		const result = await getApiV1RemotePlaylists({
-			musicProvider: data.playlistType,
-			playlistId: data.remotePlaylistId
-		})
+		try {
+			const result = await getApiV1RemotePlaylists({
+				musicProvider: data.playlistType,
+				playlistId: data.remotePlaylistId
+			})
 
-		if (result.status === 200) {
-			setPendingPlaylist(result.data)
-			return
-		}
-		if (result.status === 404) {
-			fetchForm.setFieldError('remotePlaylistId', 'Playlist not found')
-			return
-		}
+			if (result.status === 200) {
+				setPendingPlaylist(result.data)
+				return
+			}
+		} catch (e) {
+			const problemDetails = e as unknown as { status: number, data: ProblemDetails }
+			if (problemDetails.status === 404) {
+				fetchForm.setFieldError('remotePlaylistId', 'Playlist not found')
+				return
+			}
 
-		notifications.show({
-			title: 'Something went wrong',
-			message: result.data.title,
-			color: "red"
-		})
+			notifications.show({
+				title: 'Something went wrong.',
+				message: problemDetails.data.title ?? '',
+				color: "red"
+			})
+		}
 	}
 
 	return (
@@ -90,7 +94,6 @@ export function RemotePlaylistImportForm() {
 									onSuccess: async () => {
 										setPendingPlaylist(null)
 										await invalidateGetApiV1UsersUserIdLocalPlaylists(queryClient, auth?.user?.uid ?? '')
-
 									}
 								})
 							}}>Accept new playlist</Button>
