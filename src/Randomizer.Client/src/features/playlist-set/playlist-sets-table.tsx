@@ -5,6 +5,7 @@ import { PlaylistSetAddButton } from "./playlist-set-add-button";
 import { PlaylistSetDeleteButton } from "./playlist-set-delete-button";
 import { PlaylistSetEditButton } from "./playlist-set-edit-button";
 import { ShowError } from "../error-handler/error-handler";
+import { PlaylistSetPlayButton } from "./playlist-set-play-button";
 
 export function PlaylistSetsTable() {
 	const auth = useAuth()
@@ -50,6 +51,7 @@ export function PlaylistSetsTable() {
 							<Table.Td><Text size="xs" c='dimmed'>{PlaylistCountText(playlistSet.playlists.length)}</Text></Table.Td>
 							<Table.Td>
 								<Group preventGrowOverflow={false} wrap="nowrap" gap={15}>
+									<PlaylistSetPlayButton playlistSet={playlistSet} />
 									<PlaylistSetEditButton playlistSet={playlistSet} />
 									<PlaylistSetDeleteButton playlistSet={playlistSet} />
 								</Group>
