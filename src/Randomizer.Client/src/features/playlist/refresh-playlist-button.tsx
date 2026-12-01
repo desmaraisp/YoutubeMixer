@@ -5,8 +5,8 @@ import { RefreshPlaylistForm } from "./refresh-playlist-form";
 import { useEffect, useState } from "react";
 import type { GetLocalPlaylistMetadataApiModel, GetRemotePlaylistApiModel } from "../../gen/model";
 import { getApiV1RemotePlaylists } from "../../gen";
-import { notifications } from "@mantine/notifications";
 import { useDisclosure } from "@mantine/hooks";
+import { ShowError } from "../error-handler/error-handler";
 
 export function RefreshPlaylistButton({ playlistData }: { playlistData: GetLocalPlaylistMetadataApiModel }) {
 	const [opened, {set, toggle}] = useDisclosure(false);
@@ -39,11 +39,7 @@ function RefreshButtonDropdownInner({ playlistData, cancelCallback }: { playlist
 				return
 			}
 
-			notifications.show({
-				title: 'Something went wrong.',
-				message: result.data.title,
-				color: 'red'
-			})
+			ShowError(result)
 		}
 		callback()
 	}, [playlistData])

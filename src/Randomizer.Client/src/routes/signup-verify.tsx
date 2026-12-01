@@ -2,8 +2,8 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import { useAuth } from '../features/auth/auth-provider'
 import { sendEmailVerification, type User } from '@firebase/auth'
 import { Card, Stack, TextInput, Button } from '@mantine/core'
-import { notifications } from '@mantine/notifications'
 import { useCallback } from 'react'
+import { ShowError } from '../features/error-handler/error-handler'
 
 export const Route = createFileRoute('/signup-verify')({
 	component: RouteComponent,
@@ -37,12 +37,7 @@ function RouteComponent() {
 			await sendEmailVerification(user);
 		}
 		catch (e) {
-			console.error(e)
-			notifications.show({
-				title: 'Something went wrong',
-				message: e instanceof Error ? e.message : 'Unknown error',
-				color: 'red',
-			})
+			ShowError(e)
 		}
 	}, []);
 

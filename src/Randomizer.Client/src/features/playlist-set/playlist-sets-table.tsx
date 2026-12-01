@@ -1,36 +1,34 @@
 import { Card, Group, Loader, Table, Text } from "@mantine/core";
 import { useGetApiV1UsersUserIdPlaylistSets } from "../../gen";
 import { useAuth } from "../auth/auth-provider";
-import { notifications } from "@mantine/notifications";
 import { PlaylistSetAddButton } from "./playlist-set-add-button";
-import { PlaylistSetNameDisplay } from "./playlist-set-name-display";
 import { PlaylistSetDeleteButton } from "./playlist-set-delete-button";
+import { PlaylistSetEditButton } from "./playlist-set-edit-button";
+import { ShowError } from "../error-handler/error-handler";
 
 export function PlaylistSetsTable() {
 	const auth = useAuth()
 	const playlistSetsFetcher = useGetApiV1UsersUserIdPlaylistSets(auth?.user?.uid ?? '')
 
-	if (playlistSetsFetcher.isLoading) {
+	if (playlistSetsFetcher.isPending) {
 		return <Loader />
 	}
 
 	if (playlistSetsFetcher.data?.status !== 200) {
-		notifications.show({
-			title: 'Something went wrong.',
-			message: playlistSetsFetcher.data?.data.title,
-			color: 'red'
-		})
-		return <Loader />
+		ShowError(playlistSetsFetcher.data)
+		return
 	}
 
 	return <Card withBorder>
 		<Table>
 			<Table.Thead>
-				<Table.Th>Playlist set name</Table.Th>
-				<Table.Th aria-label="Playlists count" title="Playlists count" w={200}></Table.Th>
-				<Table.Th w={0}>
-					<PlaylistSetAddButton />
-				</Table.Th>
+				<Table.Tr>
+					<Table.Th>Playlist set name</Table.Th>
+					<Table.Th aria-label="Playlists count" title="Playlists count" w={200}></Table.Th>
+					<Table.Th w={0}>
+						<PlaylistSetAddButton />
+					</Table.Th>
+				</Table.Tr>
 			</Table.Thead>
 			<Table.Tbody>
 				{playlistSetsFetcher.data.data?.length === 0 ? (
@@ -44,10 +42,15 @@ export function PlaylistSetsTable() {
 				) : (
 					playlistSetsFetcher.data.data.map(playlistSet => (
 						<Table.Tr key={playlistSet.playlistSetId}>
-							<Table.Td><PlaylistSetNameDisplay playlistSet={playlistSet} /></Table.Td>
+							<Table.Td>
+								<Text truncate="end" maw="40vw">
+									{playlistSet.playlistSetName}
+								</Text>
+							</Table.Td>
 							<Table.Td><Text size="xs" c='dimmed'>{PlaylistCountText(playlistSet.playlists.length)}</Text></Table.Td>
 							<Table.Td>
 								<Group preventGrowOverflow={false} wrap="nowrap" gap={15}>
+									<PlaylistSetEditButton playlistSet={playlistSet} />
 									<PlaylistSetDeleteButton playlistSet={playlistSet} />
 								</Group>
 							</Table.Td>

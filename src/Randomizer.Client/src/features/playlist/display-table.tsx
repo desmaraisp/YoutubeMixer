@@ -10,7 +10,7 @@ export function PlaylistsDisplayTable() {
 	const auth = useAuth()
 	const getter = useGetApiV1UsersUserIdLocalPlaylists(auth?.user?.uid ?? '');
 
-	if (getter.isLoading) {
+	if (getter.isPending) {
 		return <Loader />
 	}
 	if (getter.isError || getter.data?.status !== 200) {

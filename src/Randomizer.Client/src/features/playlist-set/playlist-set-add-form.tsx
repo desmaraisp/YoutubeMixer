@@ -37,7 +37,7 @@ export function PlaylistSetAddForm({ callback }: { callback: () => void }) {
 		<form onSubmit={form.onSubmit(handler)}>
 			<Stack>
 				<TextInput label="Playlist set name" {...form.getInputProps('name')} />
-				<Button type="submit">Add</Button>
+				<Button loading={mutator.isPending} type="submit">Add</Button>
 			</Stack>
 		</form>
 	</Card>

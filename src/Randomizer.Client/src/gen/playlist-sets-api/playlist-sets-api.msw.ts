@@ -19,30 +19,21 @@ import type {
 } from '../model';
 
 import {
+  getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseMock,
   getGetApiV1UsersUserIdPlaylistSetsResponseMock
 } from './playlist-sets-api.faker';
 
-export { getGetApiV1UsersUserIdPlaylistSetsResponseMock } from './playlist-sets-api.faker';
+export { getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseMock, getGetApiV1UsersUserIdPlaylistSetsResponseMock } from './playlist-sets-api.faker';
 
 
-export const getGetApiV1UsersUserIdPlaylistSetsMockHandler = (overrideResponse?: GetPlaylistSetApiModel[] | ((info: Parameters<HttpResponseResolver<{ userId: string }>>[0]) => Promise<GetPlaylistSetApiModel[]> | GetPlaylistSetApiModel[]), options?: RequestHandlerOptions) => {
-  return http.get<{ userId: string }>('*/api/v1/users/:userId/playlist-sets', async (info: Parameters<HttpResponseResolver<{ userId: string }>>[0]) => {
+export const getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdMockHandler = (overrideResponse?: GetPlaylistSetApiModel | ((info: Parameters<HttpResponseResolver<{ userId: string; playlistSetId: string }>>[0]) => Promise<GetPlaylistSetApiModel> | GetPlaylistSetApiModel), options?: RequestHandlerOptions) => {
+  return http.get<{ userId: string; playlistSetId: string }>('*/api/v1/users/:userId/playlist-sets/:playlistSetId', async (info: Parameters<HttpResponseResolver<{ userId: string; playlistSetId: string }>>[0]) => {
 
 
     return HttpResponse.json(overrideResponse !== undefined
     ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
-    : getGetApiV1UsersUserIdPlaylistSetsResponseMock(),
+    : getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseMock(),
       { status: 200
-      })
-  }, options)
-}
-
-export const getPostApiV1UsersUserIdPlaylistSetsMockHandler = (overrideResponse?: void | ((info: Parameters<HttpResponseResolver<{ userId: string }, UpdateOrCreatePlaylistSetApiModel>>[0]) => Promise<void> | void), options?: RequestHandlerOptions) => {
-  return http.post<{ userId: string }, UpdateOrCreatePlaylistSetApiModel>('*/api/v1/users/:userId/playlist-sets', async (info: Parameters<HttpResponseResolver<{ userId: string }, UpdateOrCreatePlaylistSetApiModel>>[0]) => {
-  if (typeof overrideResponse === 'function') {await overrideResponse(info); }
-
-    return new HttpResponse(null,
-      { status: 201
       })
   }, options)
 }
@@ -66,9 +57,32 @@ export const getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMockHandler = (overr
       })
   }, options)
 }
+
+export const getGetApiV1UsersUserIdPlaylistSetsMockHandler = (overrideResponse?: GetPlaylistSetApiModel[] | ((info: Parameters<HttpResponseResolver<{ userId: string }>>[0]) => Promise<GetPlaylistSetApiModel[]> | GetPlaylistSetApiModel[]), options?: RequestHandlerOptions) => {
+  return http.get<{ userId: string }>('*/api/v1/users/:userId/playlist-sets', async (info: Parameters<HttpResponseResolver<{ userId: string }>>[0]) => {
+
+
+    return HttpResponse.json(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getGetApiV1UsersUserIdPlaylistSetsResponseMock(),
+      { status: 200
+      })
+  }, options)
+}
+
+export const getPostApiV1UsersUserIdPlaylistSetsMockHandler = (overrideResponse?: void | ((info: Parameters<HttpResponseResolver<{ userId: string }, UpdateOrCreatePlaylistSetApiModel>>[0]) => Promise<void> | void), options?: RequestHandlerOptions) => {
+  return http.post<{ userId: string }, UpdateOrCreatePlaylistSetApiModel>('*/api/v1/users/:userId/playlist-sets', async (info: Parameters<HttpResponseResolver<{ userId: string }, UpdateOrCreatePlaylistSetApiModel>>[0]) => {
+  if (typeof overrideResponse === 'function') {await overrideResponse(info); }
+
+    return new HttpResponse(null,
+      { status: 201
+      })
+  }, options)
+}
 export const getPlaylistSetsApiMock = () => [
-  getGetApiV1UsersUserIdPlaylistSetsMockHandler(),
-  getPostApiV1UsersUserIdPlaylistSetsMockHandler(),
+  getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdMockHandler(),
   getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMockHandler(),
-  getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMockHandler()
+  getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMockHandler(),
+  getGetApiV1UsersUserIdPlaylistSetsMockHandler(),
+  getPostApiV1UsersUserIdPlaylistSetsMockHandler()
 ]

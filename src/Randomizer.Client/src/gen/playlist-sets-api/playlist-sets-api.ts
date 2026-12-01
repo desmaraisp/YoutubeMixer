@@ -31,10 +31,11 @@ import type {
   ValidationProblemDetails
 } from '../model';
 
-import getApiV1UsersUserIdPlaylistSetsMutator from '../../features/auth/authorized-fetch';
-import postApiV1UsersUserIdPlaylistSetsMutator from '../../features/auth/authorized-fetch';
+import getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator from '../../features/auth/authorized-fetch';
 import deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator from '../../features/auth/authorized-fetch';
 import putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator from '../../features/auth/authorized-fetch';
+import getApiV1UsersUserIdPlaylistSetsMutator from '../../features/auth/authorized-fetch';
+import postApiV1UsersUserIdPlaylistSetsMutator from '../../features/auth/authorized-fetch';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
@@ -76,7 +77,506 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getApiV1UsersUserIdPlaylistSetsResponse200TextPlain = {
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse200TextPlain = {
+  data: GetPlaylistSetApiModel
+  status: 200
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse200ApplicationJson = {
+  data: GetPlaylistSetApiModel
+  status: 200
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse200TextJson = {
+  data: GetPlaylistSetApiModel
+  status: 200
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess = (getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse200TextPlain | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse200ApplicationJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse200TextJson) & {
+  headers: Headers;
+};
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError = (getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson) & {
+  headers: Headers;
+};
+
+export type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse = (getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess | getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError)
+
+export const getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl = (userId: string,
+    playlistSetId: string,) => {
+
+
+
+
+  return `/api/v1/users/${userId}/playlist-sets/${playlistSetId}`
+}
+
+export const getApiV1UsersUserIdPlaylistSetsPlaylistSetId = async (userId: string,
+    playlistSetId: string, options?: Parameters<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>[1]): Promise<getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse> => {
+
+  return getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator<getApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse>(getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl(userId,playlistSetId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryKey = (userId: string,
+    playlistSetId: string,) => {
+    return [
+    `/api/v1/users/${userId}/playlist-sets/${playlistSetId}`
+    ] as const;
+    }
+
+
+export const getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError = ValidationProblemDetails | ProblemDetails>(userId: string,
+    playlistSetId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryKey(userId,playlistSetId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>> = ({ signal }) => getApiV1UsersUserIdPlaylistSetsPlaylistSetId(userId,playlistSetId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: userId !== null && userId !== undefined && playlistSetId !== null && playlistSetId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryResult = NonNullable<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>>
+export type GetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryError = ValidationProblemDetails | ProblemDetails
+
+
+export function useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError = ValidationProblemDetails | ProblemDetails>(
+ userId: string,
+    playlistSetId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>,
+          TError,
+          Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError = ValidationProblemDetails | ProblemDetails>(
+ userId: string,
+    playlistSetId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>,
+          TError,
+          Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError = ValidationProblemDetails | ProblemDetails>(
+ userId: string,
+    playlistSetId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId<TData = Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError = ValidationProblemDetails | ProblemDetails>(
+ userId: string,
+    playlistSetId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError, TData>>, request?: SecondParameter<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryOptions(userId,playlistSetId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+/**
+ * @summary Invalidates the {@link useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId} query
+ */
+export const invalidateGetApiV1UsersUserIdPlaylistSetsPlaylistSetId = async (
+ queryClient: QueryClient, userId: string,
+    playlistSetId: string, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryKey(userId,playlistSetId) }, options);
+
+  return queryClient;
+}
+
+
+
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess = (deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204) & {
+  headers: Headers;
+};
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError = (deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson) & {
+  headers: Headers;
+};
+
+export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse = (deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError)
+
+export const getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl = (userId: string,
+    playlistSetId: string,) => {
+
+
+
+
+  return `/api/v1/users/${userId}/playlist-sets/${playlistSetId}`
+}
+
+export const deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId = async (userId: string,
+    playlistSetId: string, options?: Parameters<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>[1]): Promise<deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse> => {
+
+  return deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator<deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse>(getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl(userId,playlistSetId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey = () => ['deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId'] as const;
+
+export const getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions = <TError = ValidationProblemDetails | ProblemDetails,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext> => {
+
+const mutationKey = getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables> = (props) => {
+          const {userId,playlistSetId} = props ?? {};
+
+          return  deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId(userId,playlistSetId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationResult = NonNullable<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>>
+
+    export type DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationError = ValidationProblemDetails | ProblemDetails
+    export type DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables = {userId: string;playlistSetId: string}
+
+    export const useDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetId = <TError = ValidationProblemDetails | ProblemDetails,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>,
+        TError,
+        DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions(options), queryClient);
+    }
+    export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204 = {
+  data: void
+  status: 204
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextPlain = {
+  data: ProblemDetails
+  status: 422
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422ApplicationJson = {
+  data: ProblemDetails
+  status: 422
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextJson = {
+  data: ProblemDetails
+  status: 422
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson = {
+  data: ProblemDetails
+  status: 500
+}
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess = (putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204) & {
+  headers: Headers;
+};
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError = (putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson) & {
+  headers: Headers;
+};
+
+export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse = (putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError)
+
+export const getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl = (userId: string,
+    playlistSetId: string,) => {
+
+
+
+
+  return `/api/v1/users/${userId}/playlist-sets/${playlistSetId}`
+}
+
+export const putApiV1UsersUserIdPlaylistSetsPlaylistSetId = async (userId: string,
+    playlistSetId: string,
+    updateOrCreatePlaylistSetApiModel: UpdateOrCreatePlaylistSetApiModel, options?: Parameters<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>[1]): Promise<putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse> => {
+
+  return putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator<putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse>(getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl(userId,playlistSetId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateOrCreatePlaylistSetApiModel)
+  }
+);}
+
+
+
+
+
+export const getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey = () => ['putApiV1UsersUserIdPlaylistSetsPlaylistSetId'] as const;
+
+export const getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions = <TError = ValidationProblemDetails | ProblemDetails,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext> => {
+
+const mutationKey = getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables> = (props) => {
+          const {userId,playlistSetId,data} = props ?? {};
+
+          return  putApiV1UsersUserIdPlaylistSetsPlaylistSetId(userId,playlistSetId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationResult = NonNullable<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>>
+    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationBody = UpdateOrCreatePlaylistSetApiModel
+    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationError = ValidationProblemDetails | ProblemDetails
+    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables = {userId: string;playlistSetId: string;data: UpdateOrCreatePlaylistSetApiModel}
+
+    export const usePutApiV1UsersUserIdPlaylistSetsPlaylistSetId = <TError = ValidationProblemDetails | ProblemDetails,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>,
+        TError,
+        PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions(options), queryClient);
+    }
+    export type getApiV1UsersUserIdPlaylistSetsResponse200TextPlain = {
   data: GetPlaylistSetApiModel[]
   status: 200
 }
@@ -390,306 +890,4 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getPostApiV1UsersUserIdPlaylistSetsMutationOptions(options), queryClient);
-    }
-    export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain = {
-  data: ValidationProblemDetails
-  status: 400
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson = {
-  data: ValidationProblemDetails
-  status: 400
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson = {
-  data: ValidationProblemDetails
-  status: 400
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain = {
-  data: ProblemDetails
-  status: 500
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson = {
-  data: ProblemDetails
-  status: 500
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson = {
-  data: ProblemDetails
-  status: 500
-}
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess = (deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204) & {
-  headers: Headers;
-};
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError = (deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson) & {
-  headers: Headers;
-};
-
-export type deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse = (deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess | deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError)
-
-export const getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl = (userId: string,
-    playlistSetId: string,) => {
-
-
-
-
-  return `/api/v1/users/${userId}/playlist-sets/${playlistSetId}`
-}
-
-export const deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId = async (userId: string,
-    playlistSetId: string, options?: Parameters<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>[1]): Promise<deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse> => {
-
-  return deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator<deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse>(getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl(userId,playlistSetId),
-  {
-    ...options,
-    method: 'DELETE'
-
-
-  }
-);}
-
-
-
-
-
-export const getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey = () => ['deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId'] as const;
-
-export const getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions = <TError = ValidationProblemDetails | ProblemDetails,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext> => {
-
-const mutationKey = getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables> = (props) => {
-          const {userId,playlistSetId} = props ?? {};
-
-          return  deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId(userId,playlistSetId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationResult = NonNullable<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>>
-
-    export type DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationError = ValidationProblemDetails | ProblemDetails
-    export type DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables = {userId: string;playlistSetId: string}
-
-    export const useDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetId = <TError = ValidationProblemDetails | ProblemDetails,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof deleteApiV1UsersUserIdPlaylistSetsPlaylistSetId>>,
-        TError,
-        DeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables,
-        TContext
-      > => {
-      return useMutation(getDeleteApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions(options), queryClient);
-    }
-    export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204 = {
-  data: void
-  status: 204
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain = {
-  data: ValidationProblemDetails
-  status: 400
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson = {
-  data: ValidationProblemDetails
-  status: 400
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson = {
-  data: ValidationProblemDetails
-  status: 400
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextPlain = {
-  data: ProblemDetails
-  status: 422
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422ApplicationJson = {
-  data: ProblemDetails
-  status: 422
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextJson = {
-  data: ProblemDetails
-  status: 422
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain = {
-  data: ProblemDetails
-  status: 500
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson = {
-  data: ProblemDetails
-  status: 500
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson = {
-  data: ProblemDetails
-  status: 500
-}
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess = (putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse204) & {
-  headers: Headers;
-};
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError = (putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse400TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse401TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse404TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse422TextJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextPlain | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500ApplicationJson | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse500TextJson) & {
-  headers: Headers;
-};
-
-export type putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse = (putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseSuccess | putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponseError)
-
-export const getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl = (userId: string,
-    playlistSetId: string,) => {
-
-
-
-
-  return `/api/v1/users/${userId}/playlist-sets/${playlistSetId}`
-}
-
-export const putApiV1UsersUserIdPlaylistSetsPlaylistSetId = async (userId: string,
-    playlistSetId: string,
-    updateOrCreatePlaylistSetApiModel: UpdateOrCreatePlaylistSetApiModel, options?: Parameters<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>[1]): Promise<putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse> => {
-
-  return putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator<putApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse>(getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdUrl(userId,playlistSetId),
-  {
-    ...options,
-    method: 'PUT',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(updateOrCreatePlaylistSetApiModel)
-  }
-);}
-
-
-
-
-
-export const getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey = () => ['putApiV1UsersUserIdPlaylistSetsPlaylistSetId'] as const;
-
-export const getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions = <TError = ValidationProblemDetails | ProblemDetails,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext> => {
-
-const mutationKey = getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables> = (props) => {
-          const {userId,playlistSetId,data} = props ?? {};
-
-          return  putApiV1UsersUserIdPlaylistSetsPlaylistSetId(userId,playlistSetId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationResult = NonNullable<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>>
-    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationBody = UpdateOrCreatePlaylistSetApiModel
-    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationError = ValidationProblemDetails | ProblemDetails
-    export type PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables = {userId: string;playlistSetId: string;data: UpdateOrCreatePlaylistSetApiModel}
-
-    export const usePutApiV1UsersUserIdPlaylistSetsPlaylistSetId = <TError = ValidationProblemDetails | ProblemDetails,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>, TError,PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables, TContext>, request?: SecondParameter<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof putApiV1UsersUserIdPlaylistSetsPlaylistSetId>>,
-        TError,
-        PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationVariables,
-        TContext
-      > => {
-      return useMutation(getPutApiV1UsersUserIdPlaylistSetsPlaylistSetIdMutationOptions(options), queryClient);
     }

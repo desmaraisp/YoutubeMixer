@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,7 +19,7 @@ public class RemotePlaylistsApiController(IRemotePlaylistsServiceResolver servic
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 404)]
 	[ProducesResponseType(typeof(ProblemDetails), 500)]
-	public async Task<ActionResult<GetRemotePlaylistApiModel>> GetRemotePlaylistContents(string playlistId, MusicProvider musicProvider)
+	public async Task<ActionResult<GetRemotePlaylistApiModel>> GetRemotePlaylistContents([Required] string playlistId, [Required] MusicProvider musicProvider)
 	{
 		var res = await serviceResolver.GetService(musicProvider)
 						.GetPlaylistContents(playlistId, HttpContext.RequestAborted);
