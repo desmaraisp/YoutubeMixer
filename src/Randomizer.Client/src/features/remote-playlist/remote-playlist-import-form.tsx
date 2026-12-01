@@ -1,12 +1,14 @@
 import { schemaResolver, useForm } from "@mantine/form";
 import { Text, Button, Card, Select, Stack, TextInput } from "@mantine/core";
-import { RemotePlaylistSchema, type RemotePlaylistModel } from "./remote-playlist-schema";
 import { MusicProvider, type GetRemotePlaylistApiModel, type PlaylistTrackApiModel, type ProblemDetails } from "../../gen/model";
 import { getApiV1RemotePlaylists, invalidateGetApiV1UsersUserIdLocalPlaylists, usePostApiV1UsersUserIdLocalPlaylists } from "../../gen";
 import { useState } from "react";
 import { useAuth } from "../auth/auth-provider";
 import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
+import { GetApiV1RemotePlaylistsQueryParams } from "../../gen/zod";
+import { z } from 'zod'
+type RemotePlaylistModel = z.infer<typeof GetApiV1RemotePlaylistsQueryParams>
 
 
 export function RemotePlaylistImportForm() {
@@ -16,17 +18,17 @@ export function RemotePlaylistImportForm() {
 	const [pendingPlaylist, setPendingPlaylist] = useState<GetRemotePlaylistApiModel | null>(null)
 
 	const fetchForm = useForm<RemotePlaylistModel>({
-		validate: schemaResolver(RemotePlaylistSchema),
+		validate: schemaResolver(GetApiV1RemotePlaylistsQueryParams),
 		initialValues: {
-			playlistType: MusicProvider.Spotify,
-			remotePlaylistId: '',
+			musicProvider: MusicProvider.Spotify,
+			playlistId: '',
 		}
 	})
 	const fetchFormHandler = async (data: RemotePlaylistModel) => {
 		try {
 			const result = await getApiV1RemotePlaylists({
-				musicProvider: data.playlistType,
-				playlistId: data.remotePlaylistId
+				musicProvider: data.musicProvider,
+				playlistId: data.playlistId
 			})
 
 			if (result.status === 200) {
@@ -36,7 +38,7 @@ export function RemotePlaylistImportForm() {
 		} catch (e) {
 			const problemDetails = e as unknown as { status: number, data: ProblemDetails }
 			if (problemDetails.status === 404) {
-				fetchForm.setFieldError('remotePlaylistId', 'Playlist not found')
+				fetchForm.setFieldError('playlistId', 'Playlist not found')
 				return
 			}
 
@@ -55,10 +57,10 @@ export function RemotePlaylistImportForm() {
 					pendingPlaylist === null ?
 						<form onSubmit={fetchForm.onSubmit(fetchFormHandler)}>
 							<Stack>
-								<TextInput label="Playlist Id" {...fetchForm.getInputProps("remotePlaylistId")} />
+								<TextInput label="Playlist Id" {...fetchForm.getInputProps("playlistId")} />
 								<Select
 									clearable
-									{...fetchForm.getInputProps(`playlistType`)}
+									{...fetchForm.getInputProps("musicProvider")}
 									data={Object.keys(MusicProvider)}
 								/>
 

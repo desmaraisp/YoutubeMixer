@@ -1,22 +1,17 @@
-import { useForm } from "@mantine/form";
+import { schemaResolver, useForm } from "@mantine/form";
 import { useAuth } from "../auth/auth-provider";
 import type { UpdateOrCreatePlaylistSetApiModel } from "../../gen/model";
 import { Button, Card, Stack, TextInput } from "@mantine/core";
 import { invalidateGetApiV1UsersUserIdPlaylistSets, usePostApiV1UsersUserIdPlaylistSets } from "../../gen";
 import { useQueryClient } from "@tanstack/react-query";
+import { PostApiV1UsersUserIdPlaylistSetsBody } from "../../gen/zod";
 
 export function PlaylistSetAddForm({ callback }: { callback: () => void }) {
 	const auth = useAuth()
 	const queryClient = useQueryClient()
 	const mutator = usePostApiV1UsersUserIdPlaylistSets()
 	const form = useForm<UpdateOrCreatePlaylistSetApiModel>({
-		validate: {
-			name(value) {
-				if (!value || value.length === 0) {
-					return 'Playlist set name is missing'
-				}
-			},
-		}
+		validate: schemaResolver(PostApiV1UsersUserIdPlaylistSetsBody)
 	})
 
 	const handler = async (values: UpdateOrCreatePlaylistSetApiModel) => {
