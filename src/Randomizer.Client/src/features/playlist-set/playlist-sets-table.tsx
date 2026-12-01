@@ -3,6 +3,7 @@ import { useGetApiV1UsersUserIdPlaylistSets } from "../../gen";
 import { useAuth } from "../auth/auth-provider";
 import { notifications } from "@mantine/notifications";
 import { PlaylistSetAddButton } from "./playlist-set-add-button";
+import { PlaylistSetNameDisplay } from "./playlist-set-name-display";
 
 export function PlaylistSetsTable() {
 	const auth = useAuth()
@@ -42,7 +43,7 @@ export function PlaylistSetsTable() {
 				) : (
 					playlistSetsFetcher.data.data.map(playlistSet => (
 						<Table.Tr key={playlistSet.playlistSetId}>
-							<Table.Td><Text truncate='end' style={{ maxWidth: '40vw' }}>{playlistSet.playlistSetName}</Text></Table.Td>
+							<Table.Td><PlaylistSetNameDisplay playlistSet={playlistSet} /></Table.Td>
 							<Table.Td><Text size="xs" c='dimmed'>{PlaylistCountText(playlistSet.playlists.length)}</Text></Table.Td>
 							<Table.Td>
 								<Group preventGrowOverflow={false} wrap="nowrap" gap={15}>
@@ -58,11 +59,11 @@ export function PlaylistSetsTable() {
 }
 
 function PlaylistCountText(count: number) {
-	if(count === 0) {
+	if (count === 0) {
 		return 'This playlist set is empty.'
 	}
 
-	if(count === 1) {
+	if (count === 1) {
 		return 'This playlist set has 1 playlist.'
 	}
 
