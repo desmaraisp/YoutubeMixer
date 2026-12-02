@@ -5,7 +5,8 @@
  * OpenAPI spec version: 1.0.0
  */
 import {
-  useQuery
+  useQuery,
+  useQueryClient
 } from '@tanstack/react-query';
 import type {
   DataTag,
@@ -241,6 +242,12 @@ export const invalidateGetApiV1RemotePlaylists = async (
   return queryClient;
 }
 
+export const useSetGetApiV1RemotePlaylistsQueryData = () => {
+  const queryClient = useQueryClient();
+  return (params: GetApiV1RemotePlaylistsParams | undefined,updater: Awaited<ReturnType<typeof getApiV1RemotePlaylists>> | undefined | ((old: Awaited<ReturnType<typeof getApiV1RemotePlaylists>> | undefined) => Awaited<ReturnType<typeof getApiV1RemotePlaylists>> | undefined), $exactMatch: boolean = true) => {
+    queryClient.setQueriesData<Awaited<ReturnType<typeof getApiV1RemotePlaylists>>>({ exact: $exactMatch, queryKey: getGetApiV1RemotePlaylistsQueryKey(params) }, updater);
+  };
+}
 
 
 
