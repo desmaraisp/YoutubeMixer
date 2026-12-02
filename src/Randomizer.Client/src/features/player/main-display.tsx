@@ -18,7 +18,7 @@ async function youtubePlay(player: YT.Player, onEnded: () => Promise<void>) {
 export function PlayerMainDisplay({ data, playlistSetId }: { data: getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponseSuccess, playlistSetId: string }) {
 	const { iterator } = useTrackIndexIterator(playlistSetId, data)
 
-	const onEnded = useCallback(async () => iterator((old) => old + 1), [iterator])
+	const onEnded = useCallback(async () => await iterator((old) => old + 1), [iterator])
 
 	if (data.data.tracks.length == 0) {
 		return <></>

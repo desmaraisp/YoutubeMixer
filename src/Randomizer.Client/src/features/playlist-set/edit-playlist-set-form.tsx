@@ -66,30 +66,32 @@ function PlaylistSelect({ enabledPlaylists, playlistsSetter }: { enabledPlaylist
 	}
 
 	return <Table>
-		{
-			getter.data?.data.map(x =>
-				<Table.Tr
-					key={x.playlistId}
-					bg={enabledPlaylists.includes(x.playlistId) ? 'var(--mantine-color-blue-light)' : undefined}
-				>
-					<Table.Td>
-						<Checkbox
-							aria-label="Select row"
-							checked={enabledPlaylists.includes(x.playlistId)}
-							onChange={(event) =>
-								playlistsSetter(() => {
-									return event.currentTarget.checked
-										? [...enabledPlaylists, x.playlistId]
-										: enabledPlaylists.filter((id) => id !== x.playlistId)
+		<Table.Tbody>
+			{
+				getter.data?.data.map(x =>
+					<Table.Tr
+						key={x.playlistId}
+						bg={enabledPlaylists.includes(x.playlistId) ? 'var(--mantine-color-blue-light)' : undefined}
+					>
+						<Table.Td>
+							<Checkbox
+								aria-label="Select row"
+								checked={enabledPlaylists.includes(x.playlistId)}
+								onChange={(event) =>
+									playlistsSetter(() => {
+										return event.currentTarget.checked
+											? [...enabledPlaylists, x.playlistId]
+											: enabledPlaylists.filter((id) => id !== x.playlistId)
+									}
+									)
 								}
-								)
-							}
-						/>
-					</Table.Td>
-					<Table.Td>{x.playlistName}</Table.Td>
-					<Table.Td>{x.trackCount}</Table.Td>
-				</Table.Tr>
-			)
-		}
+							/>
+						</Table.Td>
+						<Table.Td>{x.playlistName}</Table.Td>
+						<Table.Td>{x.trackCount}</Table.Td>
+					</Table.Tr>
+				)
+			}
+		</Table.Tbody>
 	</Table>
 }

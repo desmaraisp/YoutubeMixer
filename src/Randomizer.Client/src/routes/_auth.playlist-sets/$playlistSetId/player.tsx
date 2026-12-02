@@ -26,6 +26,10 @@ function RouteComponent() {
 		return <></>
 	}
 
+	if(fetcher.data.data.tracks.length === 0){
+		return <>Nothing to see here</>
+	}
+
 	return <>
 		<Title>Player</Title>
 		<Group justify="space-evenly" wrap="wrap" align="stretch">
