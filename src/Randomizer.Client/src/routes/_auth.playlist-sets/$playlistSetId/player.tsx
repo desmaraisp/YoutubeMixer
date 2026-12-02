@@ -4,6 +4,7 @@ import { PlayerMenu } from '../../../features/player/menu'
 import { useGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer } from '../../../gen'
 import { useAuth } from '../../../features/auth/auth-provider'
 import { ShowError } from '../../../features/error-handler/error-handler'
+import { PlayerMainDisplay } from '../../../features/player/main-display'
 
 export const Route = createFileRoute(
 	'/_auth/playlist-sets/$playlistSetId/player',
@@ -29,7 +30,7 @@ function RouteComponent() {
 		<Title>Player</Title>
 		<Group justify="space-evenly" wrap="wrap" align="stretch">
 			<Card shadow="xl" style={{ flex: 2, aspectRatio: '16/9', minWidth: '400px' }}>
-				{/* <PlayerMainDisplay /> */}
+				<PlayerMainDisplay playlistSetId={playlistSetId} data={fetcher.data} />
 			</Card>
 			<Stack style={{ flex: 1 }}>
 				<PlayerMenu playlistSetId={playlistSetId} data={fetcher.data} />
