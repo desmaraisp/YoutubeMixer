@@ -7,6 +7,8 @@
 
 export * from './getApiV1RemotePlaylistsParams';
 export * from './getLocalPlaylistMetadataApiModel';
+export * from './getPlayerApiModel';
+export * from './getPlayerTrackApiModel';
 export * from './getPlaylistSetApiModel';
 export * from './getRemotePlaylistApiModel';
 export * from './musicProvider';
@@ -15,5 +17,6 @@ export * from './playlistTrackApiModel';
 export * from './problemDetails';
 export * from './updateLocalPlaylistApiModel';
 export * from './updateOrCreatePlaylistSetApiModel';
+export * from './updatePlayerApiModel';
 export * from './validationProblemDetails';
 export * from './validationProblemDetailsErrors';

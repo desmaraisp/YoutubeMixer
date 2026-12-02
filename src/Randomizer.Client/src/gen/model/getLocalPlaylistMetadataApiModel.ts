@@ -10,9 +10,7 @@ export interface GetLocalPlaylistMetadataApiModel {
   playlistId: string;
   playlistName: string;
   musicProvider: MusicProvider;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  trackCount: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  usedByPlaylistSets: number | string;
+  trackCount: number;
+  usedByPlaylistSets: number;
   remotePlaylistId: string;
 }

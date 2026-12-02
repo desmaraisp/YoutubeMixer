@@ -10,8 +10,8 @@ export interface ProblemDetails {
   type?: string | null;
   /** @nullable */
   title?: string | null;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  status?: number | string | null;
+  /** @nullable */
+  status?: number | null;
   /** @nullable */
   detail?: string | null;
   /** @nullable */

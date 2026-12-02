@@ -10,7 +10,6 @@ export interface PlaylistMetadata {
   playlistId: string;
   playlistName: string;
   remotePlaylistId: string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  trackCount: number | string;
+  trackCount: number;
   playlistType: MusicProvider;
 }
