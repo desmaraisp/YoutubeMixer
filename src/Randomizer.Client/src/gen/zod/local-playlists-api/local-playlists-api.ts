@@ -15,8 +15,8 @@ export const GetApiV1UsersUserIdLocalPlaylistsResponseItem = /*#__PURE__*/ zod.o
   "playlistId": /*#__PURE__*/ zod.uuid(),
   "playlistName": /*#__PURE__*/ zod.string(),
   "musicProvider": /*#__PURE__*/ zod.enum(['Youtube', 'Spotify']),
-  "trackCount": /*#__PURE__*/ zod.union([/*#__PURE__*/ zod.int(),/*#__PURE__*/ zod.string()]),
-  "usedByPlaylistSets": /*#__PURE__*/ zod.union([/*#__PURE__*/ zod.int(),/*#__PURE__*/ zod.string()]),
+  "trackCount": /*#__PURE__*/ zod.int(),
+  "usedByPlaylistSets": /*#__PURE__*/ zod.int(),
   "remotePlaylistId": /*#__PURE__*/ zod.string()
 })
 export const GetApiV1UsersUserIdLocalPlaylistsResponse = /*#__PURE__*/ zod.array(GetApiV1UsersUserIdLocalPlaylistsResponseItem)

@@ -19,7 +19,7 @@ export const GetApiV1UsersUserIdPlaylistSetsPlaylistSetIdResponse = /*#__PURE__*
   "playlistId": /*#__PURE__*/ zod.uuid(),
   "playlistName": /*#__PURE__*/ zod.string(),
   "remotePlaylistId": /*#__PURE__*/ zod.string(),
-  "trackCount": /*#__PURE__*/ zod.union([/*#__PURE__*/ zod.int(),/*#__PURE__*/ zod.string()]),
+  "trackCount": /*#__PURE__*/ zod.int(),
   "playlistType": /*#__PURE__*/ zod.enum(['Youtube', 'Spotify'])
 }))
 })
@@ -58,7 +58,7 @@ export const GetApiV1UsersUserIdPlaylistSetsResponseItem = /*#__PURE__*/ zod.obj
   "playlistId": /*#__PURE__*/ zod.uuid(),
   "playlistName": /*#__PURE__*/ zod.string(),
   "remotePlaylistId": /*#__PURE__*/ zod.string(),
-  "trackCount": /*#__PURE__*/ zod.union([/*#__PURE__*/ zod.int(),/*#__PURE__*/ zod.string()]),
+  "trackCount": /*#__PURE__*/ zod.int(),
   "playlistType": /*#__PURE__*/ zod.enum(['Youtube', 'Spotify'])
 }))
 })
@@ -78,4 +78,32 @@ export const PostApiV1UsersUserIdPlaylistSetsBody = /*#__PURE__*/ zod.object({
 })
 
 export const PostApiV1UsersUserIdPlaylistSetsResponse = /*#__PURE__*/ zod.void()
+
+export const GetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerParams = /*#__PURE__*/ zod.object({
+  "userId": /*#__PURE__*/ zod.string(),
+  "playlistSetId": /*#__PURE__*/ zod.uuid()
+})
+
+export const GetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponse = /*#__PURE__*/ zod.object({
+  "seed": /*#__PURE__*/ zod.int(),
+  "currentTrackIndex": /*#__PURE__*/ zod.int(),
+  "tracks": /*#__PURE__*/ zod.array(/*#__PURE__*/ zod.object({
+  "localTrackId": /*#__PURE__*/ zod.uuid(),
+  "remoteTrackId": /*#__PURE__*/ zod.string(),
+  "trackType": /*#__PURE__*/ zod.enum(['Youtube', 'Spotify']),
+  "trackName": /*#__PURE__*/ zod.string()
+}))
+})
+
+export const PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerParams = /*#__PURE__*/ zod.object({
+  "userId": /*#__PURE__*/ zod.string(),
+  "playlistSetId": /*#__PURE__*/ zod.uuid()
+})
+
+export const PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerBody = /*#__PURE__*/ zod.object({
+  "seed": /*#__PURE__*/ zod.int(),
+  "currentTrackIndex": /*#__PURE__*/ zod.int()
+})
+
+export const PutApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponse = /*#__PURE__*/ zod.void()
 

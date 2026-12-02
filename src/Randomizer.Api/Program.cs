@@ -110,10 +110,12 @@ internal sealed class Program
 
 		builder.Services.AddControllers().AddJsonOptions(x =>
 		{
+			x.JsonSerializerOptions.NumberHandling = JsonNumberHandling.Strict;
 			x.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 		});
 		builder.Services.Configure<JsonOptions>(x =>
 		{
+			x.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
 			x.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
 		});
 		builder.Services.AddProblemDetails();
