@@ -59,10 +59,16 @@ public class PlaylistSetsApiController(RandomizerContext dbContext) : Controller
 			TrackType = x.PlaylistType
 		})).OrderBy(o => random.Next()).ToList();
 
+		int index = 0;
+		if (res.Player is not null && res.Player.CurrentTrackIndex < tracks.Count)
+		{
+			index = res.Player.CurrentTrackIndex;
+		}
+
 
 		return Ok(new GetPlayerApiModel
 		{
-			CurrentTrackIndex = res.Player?.CurrentTrackIndex ?? 0,
+			CurrentTrackIndex = index,
 			Seed = seed,
 			Tracks = tracks
 		});

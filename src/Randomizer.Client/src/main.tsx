@@ -10,9 +10,21 @@ import { Anchor, createTheme, Loader, MantineProvider } from '@mantine/core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
-import { Notifications } from '@mantine/notifications'
+import { notifications, Notifications } from '@mantine/notifications'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ShowError } from './features/error-handler/error-handler'
+import React from 'react'
+import ReactDOM from 'react-dom'
+
+if (import.meta.env.DEV) {
+	const axe = await import('@axe-core/react')
+	axe.default(React, ReactDOM, 1000, {}, undefined, (results) => {
+		axe.logToConsole(results)
+		if (results.violations.length > 0) {
+			notifications.show({message: 'AIA error detected', color: 'orange'})
+		}
+	})
+}
 
 const router = createRouter({
 	routeTree,
