@@ -1,64 +1,44 @@
-import { useCallback, useContext } from "react"
-import { SpotifyPlayer } from "./spotify/display"
+import { useCallback } from "react"
 import { YoutubePlayer } from "./youtube/display"
-import type { EmbedController } from "spotify.d";
-import { useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "../auth/auth-provider";
-import { useGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer, usePutApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer, useSetGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerQueryData } from "../../gen";
-import { updateTrackIndex } from "./current-track-index-updater";
-import { ShowError } from "../error-handler/error-handler";
-import { Loader } from "@mantine/core";
+import { type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponseSuccess } from "../../gen";
+import { useTrackIndexIterator } from "./current-track-index-updater";
 
-function spotifyPlay(emb: EmbedController) {
-	emb.play()
-}
-function youtubePlay(player: YT.Player, onEnded: () => void) {
+// function spotifyPlay(emb: EmbedController) {
+// 	emb.play()
+// }
+async function youtubePlay(player: YT.Player, onEnded: () => Promise<void>) {
 	if (player.getDuration() === 0) {
-		onEnded();
+		await onEnded();
 		return
 	}
 
 	player.playVideo()
 }
 
-export function PlayerMainDisplay({ playlistSetId }: { playlistSetId: string }) {
-	const auth = useAuth()
-	const queryClient = useQueryClient()
-	const updateRawQuery = useSetGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerQueryData()
-	const fetcher = useGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer(auth?.user?.uid ?? '', playlistSetId)
-	const mutator = usePutApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer()
+export function PlayerMainDisplay({ data, playlistSetId }: { data: getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponseSuccess, playlistSetId: string }) {
+	const { iterator } = useTrackIndexIterator(playlistSetId, data)
 
-	if (fetcher.isFetching) {
-		return <Loader />
-	}
+	const onEnded = useCallback(async () => iterator((old) => old + 1), [iterator])
 
-	if (fetcher.data?.status !== 200) {
-		ShowError(fetcher.data?.data)
+	if (data.data.tracks.length == 0) {
 		return <></>
 	}
-	const data = fetcher.data.data
+	const currentTrack = data.data.tracks[data.data.currentTrackIndex]
 
-	const onEnded = useCallback(async () => {
-		const trackIndex = updateTrackIndex(data, (old => old + 1))
-		await setCurrentTrackId(tracksList.at(trackIndex + 1)?.trackId ?? tracksList[0].trackId)
-	}, [data])
-
-	if (tracksList.length == 0) {
-		return <></>
-	}
-
-	if (currentTrack.trackType === "Spotify") {
-		return (
-			<SpotifyPlayer uri={currentTrack.remoteTrackId}
-				onEnded={onEnded}
-				onReady={spotifyPlay}
-			/>
-		)
-	}
+	// if (currentTrack.trackType === "Spotify") {
+	// 	return (
+	// 		<SpotifyPlayer uri={currentTrack.remoteTrackId}
+	// 			onEnded={onEnded}
+	// 			onReady={spotifyPlay}
+	// 		/>
+	// 	)
+	// }
 
 
 	return (
-		<YoutubePlayer uri={currentTrack.remoteTrackId}
+		<YoutubePlayer
+			key={`${data.data.currentTrackIndex}:${currentTrack.remoteTrackId}`}
+			uri={currentTrack.remoteTrackId}
 			onEnded={onEnded}
 			onReady={youtubePlay}
 		/>

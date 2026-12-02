@@ -9,8 +9,7 @@ export function updateTrackIndex(data: getApiV1UsersUserIdPlaylistSetsPlaylistSe
 	if (newIndex < 0) {
 		newIndex = data.data.tracks.length
 	}
-	data.data.currentTrackIndex = newIndex
-	return data
+	return newIndex
 }
 
 export function useTrackIndexIterator(playlistSetId: string, data: getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponseSuccess) {
@@ -19,12 +18,12 @@ export function useTrackIndexIterator(playlistSetId: string, data: getApiV1Users
 	const mutator = usePutApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer()
 
 	const iterator = async (operation: (old: number) => number) => {
-		updateTrackIndex(data, operation)
+		const newIdex = updateTrackIndex(data, operation)
 		await mutator.mutateAsync({
 			playlistSetId: playlistSetId,
 			userId: auth?.user?.uid ?? '',
 			data: {
-				currentTrackIndex: data.data.currentTrackIndex,
+				currentTrackIndex: newIdex,
 				seed: data.data.seed
 			}
 		}, {
@@ -32,7 +31,7 @@ export function useTrackIndexIterator(playlistSetId: string, data: getApiV1Users
 				updateRawQuery(
 					auth?.user?.uid ?? '',
 					playlistSetId,
-					() => data,
+					() => ({ ...data, data: { ...data.data, currentTrackIndex: newIdex } }),
 					false
 				)
 			}
