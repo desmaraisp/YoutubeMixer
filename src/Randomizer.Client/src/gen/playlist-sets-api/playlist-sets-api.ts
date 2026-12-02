@@ -6,7 +6,8 @@
  */
 import {
   useMutation,
-  useQuery
+  useQuery,
+  useQueryClient
 } from '@tanstack/react-query';
 import type {
   DataTag,
@@ -275,6 +276,13 @@ export const invalidateGetApiV1UsersUserIdPlaylistSetsPlaylistSetId = async (
   return queryClient;
 }
 
+export const useSetGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryData = () => {
+  const queryClient = useQueryClient();
+  return (userId: string,
+    playlistSetId: string,updater: Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>> | undefined | ((old: Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>> | undefined) => Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>> | undefined), $exactMatch: boolean = true) => {
+    queryClient.setQueriesData<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetId>>>({ exact: $exactMatch, queryKey: getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdQueryKey(userId,playlistSetId) }, updater);
+  };
+}
 
 
 
@@ -750,6 +758,12 @@ export const invalidateGetApiV1UsersUserIdPlaylistSets = async (
   return queryClient;
 }
 
+export const useSetGetApiV1UsersUserIdPlaylistSetsQueryData = () => {
+  const queryClient = useQueryClient();
+  return (userId: string,updater: Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSets>> | undefined | ((old: Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSets>> | undefined) => Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSets>> | undefined), $exactMatch: boolean = true) => {
+    queryClient.setQueriesData<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSets>>>({ exact: $exactMatch, queryKey: getGetApiV1UsersUserIdPlaylistSetsQueryKey(userId) }, updater);
+  };
+}
 
 
 
@@ -1089,6 +1103,13 @@ export const invalidateGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer = asyn
   return queryClient;
 }
 
+export const useSetGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerQueryData = () => {
+  const queryClient = useQueryClient();
+  return (userId: string,
+    playlistSetId: string,updater: Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer>> | undefined | ((old: Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer>> | undefined) => Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer>> | undefined), $exactMatch: boolean = true) => {
+    queryClient.setQueriesData<Awaited<ReturnType<typeof getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer>>>({ exact: $exactMatch, queryKey: getGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerQueryKey(userId,playlistSetId) }, updater);
+  };
+}
 
 
 

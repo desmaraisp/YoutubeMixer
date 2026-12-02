@@ -6,7 +6,8 @@
  */
 import {
   useMutation,
-  useQuery
+  useQuery,
+  useQueryClient
 } from '@tanstack/react-query';
 import type {
   DataTag,
@@ -246,6 +247,12 @@ export const invalidateGetApiV1UsersUserIdLocalPlaylists = async (
   return queryClient;
 }
 
+export const useSetGetApiV1UsersUserIdLocalPlaylistsQueryData = () => {
+  const queryClient = useQueryClient();
+  return (userId: string,updater: Awaited<ReturnType<typeof getApiV1UsersUserIdLocalPlaylists>> | undefined | ((old: Awaited<ReturnType<typeof getApiV1UsersUserIdLocalPlaylists>> | undefined) => Awaited<ReturnType<typeof getApiV1UsersUserIdLocalPlaylists>> | undefined), $exactMatch: boolean = true) => {
+    queryClient.setQueriesData<Awaited<ReturnType<typeof getApiV1UsersUserIdLocalPlaylists>>>({ exact: $exactMatch, queryKey: getGetApiV1UsersUserIdLocalPlaylistsQueryKey(userId) }, updater);
+  };
+}
 
 
 

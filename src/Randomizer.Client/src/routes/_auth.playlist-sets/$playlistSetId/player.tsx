@@ -1,11 +1,41 @@
+import { Title, Group, Card, Stack, Loader } from '@mantine/core'
 import { createFileRoute } from '@tanstack/react-router'
+import { PlayerMenu } from '../../../features/player/menu'
+import { useGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer } from '../../../gen'
+import { useAuth } from '../../../features/auth/auth-provider'
+import { ShowError } from '../../../features/error-handler/error-handler'
 
 export const Route = createFileRoute(
-  '/_auth/playlist-sets/$playlistSetId/player',
+	'/_auth/playlist-sets/$playlistSetId/player',
 )({
-  component: RouteComponent,
+	component: RouteComponent,
 })
 
 function RouteComponent() {
-  return <div>Hello "/_auth/playlist-sets/$playlistSetId/player"!</div>
+	const auth = useAuth()
+	const { playlistSetId } = Route.useParams()
+	const fetcher = useGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer(auth?.user?.uid ?? '', playlistSetId)
+
+	if(fetcher.isFetching) {
+		return <Loader/>
+	}
+
+	if(fetcher.data?.status !== 200){
+		ShowError(fetcher.data)
+		return <></>
+	}
+
+	return <>
+		<Title>Player</Title>
+		<Group justify="space-evenly" wrap="wrap" align="stretch">
+			<Card shadow="xl" style={{ flex: 2, aspectRatio: '16/9', minWidth: '400px' }}>
+				{/* <PlayerMainDisplay /> */}
+			</Card>
+			<Stack style={{ flex: 1 }}>
+				<PlayerMenu playlistSetId={playlistSetId} data={fetcher.data} />
+				{/* <TracksListDisplayTable /> */}
+			</Stack>
+		</Group>
+
+	</>
 }

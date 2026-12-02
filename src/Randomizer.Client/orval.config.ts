@@ -11,6 +11,7 @@ export default defineConfig({
 			mock: true,
 			override: {
 				query: {
+					useSetQueryData: true,
 					useInvalidate: true
 				},
 				mutator: { path: './src/features/auth/authorized-fetch.ts' }
