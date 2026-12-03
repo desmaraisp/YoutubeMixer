@@ -1,59 +1,56 @@
 name: Deploy New Revision
 
 on:
-  push:
-    branches:
-    - main
-    paths-ignore:
-      - .github/workflows/clean-images.yml
-      - "**/*.md"
-      - LICENSE
-
-permissions: 
-  contents: read
-  id-token: write
+  release: 
+    types: 
+      - published
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-    - uses: actions/checkout@v3
-
-    - uses: Scalr/scalr-action@v1
+    - uses: actions/checkout@v7
       with:
-        scalr_hostname: ${{vars.SCALR_HOSTNAME}}
-        scalr_token: ${{ secrets.SCALR_TOKEN }}
-        scalr_workspace: ${{vars.SCALR_WS}}
+        fetch-depth: 1
 
-    - name: 'Authenticate to Google Cloud'
-      uses: 'google-github-actions/auth@v1'
+    # - uses: Scalr/scalr-action@v1
+    #   with:
+    #     scalr_hostname: ${{vars.SCALR_HOSTNAME}}
+    #     scalr_token: ${{ secrets.SCALR_TOKEN }}
+    #     scalr_workspace: ${{vars.SCALR_WS}}
+
+    # - name: 'Authenticate to Google Cloud'
+    #   uses: 'google-github-actions/auth@v1'
+    #   with:
+    #     workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
+    #     service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
+
+    - name: Log in to GHCR
+      uses: docker/login-action@v3
       with:
-        workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
-        service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Publish image
       id: publish
       env:
-        FULL_TAG: docker.io/desmaraisp/youtube-randomizer:${{ github.sha }}
+        FULL_TAG: ghcr.io/desmaraisp/randomizer:${{ github.event.release.tag_name }}
       run: |
-        echo ${{secrets.DOCKER_ACCESS_TOKEN}} | docker login -u ${{secrets.DOCKER_USERNAME}} --password-stdin
+        docker build -t $FULL_TAG -t ghcr.io/desmaraisp/randomizer:latest -file ./src/Randomizer.Api/Dockerfile .
+        docker push ghcr.io/desmaraisp/randomizer --all-tags
 
-        docker build -t $FULL_TAG -t docker.io/desmaraisp/youtube-randomizer:latest -file ./src/Randomizer.Api/Dockerfile .
-        docker push docker.io/desmaraisp/youtube-
-					randomizer --all-tags
-
-    - name: Apply Supabase migrations
-      run: |
-        docker build -t migrations -f ./next-app/migrations.Dockerfile ./next-app/
-        docker run -e DATABASE_URL=${{secrets.SUPABASE_DB_URI}} migrations
-
-    - name: Deploy TF infra
-      env:
-        TF_VAR_ProjectID: "${{vars.GCP_PROJECT_ID}}"
-        TF_VAR_Image: "docker.io/desmaraisp/youtube-randomizer:${{ github.sha }}"
-        TF_VAR_DATABASE_URL: "${{secrets.SUPABASE_DB_URI}}"
-        TF_VAR_SPOTIFY_CLIENT_ID: "${{secrets.SPOTIFY_CLIENT_ID}}"
-        TF_VAR_SPOTIFY_CLIENT_SECRET: "${{secrets.SPOTIFY_CLIENT_SECRET}}"
-      run: |
-        terraform -chdir=terraform init
-        terraform -chdir=terraform apply -auto-approve
+    # - name: Deploy TF infra
+    #   env:
+    #     TF_VAR_ProjectID: "${{vars.GCP_PROJECT_ID}}"
+    #     TF_VAR_Image: "ghcr.io/desmaraisp/youtube-randomizer:${{ github.sha }}"
+    #     TF_VAR_DATABASE_URL: "${{secrets.SUPABASE_DB_URI}}"
+    #     TF_VAR_SPOTIFY_CLIENT_ID: "${{secrets.SPOTIFY_CLIENT_ID}}"
+    #     TF_VAR_SPOTIFY_CLIENT_SECRET: "${{secrets.SPOTIFY_CLIENT_SECRET}}"
+    #   run: |
+    #     terraform -chdir=terraform init
+    #     terraform -chdir=terraform apply -auto-approve
