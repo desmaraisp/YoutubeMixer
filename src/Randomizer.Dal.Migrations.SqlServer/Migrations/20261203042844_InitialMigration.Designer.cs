@@ -2,18 +2,18 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using Randomizer.Dal;
 
 #nullable disable
 
-namespace Randomizer.Dal.Migrations.Postgresql.Migrations
+namespace Randomizer.Dal.Migrations.SqlServer.Migrations
 {
     [DbContext(typeof(RandomizerContext))]
-    [Migration("20261203034601_AddDataProtectionKeys")]
-    partial class AddDataProtectionKeys
+    [Migration("20261203042844_InitialMigration")]
+    partial class InitialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -21,23 +21,23 @@ namespace Randomizer.Dal.Migrations.Postgresql.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "10.0.15")
-                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+                .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("FriendlyName")
-                        .HasColumnType("text");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Xml")
-                        .HasColumnType("text");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -48,21 +48,22 @@ namespace Randomizer.Dal.Migrations.Postgresql.Migrations
                 {
                     b.Property<Guid>("PlayerId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("CurrentTrackIndex")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.Property<int>("OrderingSeed")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.Property<Guid>("PlaylistSetId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("PlayerId");
 
-                    b.HasIndex("PlayerId")
-                        .HasAnnotation("SqlServer:Clustered", true);
+                    b.HasIndex("PlayerId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlayerId"));
 
                     b.HasIndex("PlaylistSetId")
                         .IsUnique();
@@ -74,35 +75,36 @@ namespace Randomizer.Dal.Migrations.Postgresql.Migrations
                 {
                     b.Property<Guid>("PlaylistId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("PlaylistName")
                         .IsRequired()
                         .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("PlaylistType")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("RemotePlaylistId")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("TrackCount")
-                        .HasColumnType("integer");
+                        .HasColumnType("int");
 
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("PlaylistId");
 
-                    b.HasIndex("PlaylistId")
-                        .HasAnnotation("SqlServer:Clustered", true);
+                    b.HasIndex("PlaylistId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistId"));
 
                     b.HasIndex("UserId");
 
@@ -113,22 +115,23 @@ namespace Randomizer.Dal.Migrations.Postgresql.Migrations
                 {
                     b.Property<Guid>("PlaylistSetId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("PlaylistSetName")
                         .IsRequired()
                         .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("PlaylistSetId");
 
-                    b.HasIndex("PlaylistSetId")
-                        .HasAnnotation("SqlServer:Clustered", true);
+                    b.HasIndex("PlaylistSetId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistSetId"));
 
                     b.HasIndex("UserId");
 
@@ -139,13 +142,13 @@ namespace Randomizer.Dal.Migrations.Postgresql.Migrations
                 {
                     b.Property<Guid>("PlaylistSetPlaylistMappingId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PlaylistId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PlaylistSetId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("PlaylistSetPlaylistMappingId");
 
@@ -153,8 +156,9 @@ namespace Randomizer.Dal.Migrations.Postgresql.Migrations
 
                     b.HasIndex("PlaylistSetId");
 
-                    b.HasIndex("PlaylistSetPlaylistMappingId")
-                        .HasAnnotation("SqlServer:Clustered", true);
+                    b.HasIndex("PlaylistSetPlaylistMappingId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistSetPlaylistMappingId"));
 
                     b.ToTable("PlaylistSetPlaylistMappings");
                 });
@@ -163,27 +167,28 @@ namespace Randomizer.Dal.Migrations.Postgresql.Migrations
                 {
                     b.Property<Guid>("PlaylistTrackId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PlaylistId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("RemoteTrackId")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("TrackName")
                         .IsRequired()
                         .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("nvarchar(255)");
 
                     b.HasKey("PlaylistTrackId");
 
                     b.HasIndex("PlaylistId");
 
-                    b.HasIndex("PlaylistTrackId")
-                        .HasAnnotation("SqlServer:Clustered", true);
+                    b.HasIndex("PlaylistTrackId");
+
+                    SqlServerIndexBuilderExtensions.IsClustered(b.HasIndex("PlaylistTrackId"));
 
                     b.ToTable("PlaylistTracks");
                 });

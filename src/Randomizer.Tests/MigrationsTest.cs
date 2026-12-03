@@ -11,7 +11,10 @@ public class MigrationsTest
 	public void HasPendingMigrations()
 	{
 		var options = new DbContextOptionsBuilder<RandomizerContext>()
-			.UseNpgsql("Host=localhost;Port=5432;Database=default_database;Username=username;Password=password")
+			.UseNpgsql("connectionString", y =>
+			{
+				y.MigrationsAssembly("Randomizer.Dal.Migrations.Postgresql");
+			})
 			.Options;
 
 		var context = new RandomizerContext(options);
