@@ -6,22 +6,23 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Randomizer.Dal.Migrations.SqlServer.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialDatabase : Migration
+    public partial class InitialMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "PlaylistSets",
+                name: "DataProtectionKeys",
                 columns: table => new
                 {
-                    PlaylistSetId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    PlaylistSetName = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    Owner = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    FriendlyName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Xml = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PlaylistSets", x => x.PlaylistSetId);
+                    table.PrimaryKey("PK_DataProtectionKeys", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -31,11 +32,46 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
                     PlaylistId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     PlaylistName = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
                     RemotePlaylistId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    PlaylistType = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    PlaylistType = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    TrackCount = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Playlists", x => x.PlaylistId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PlaylistSets",
+                columns: table => new
+                {
+                    PlaylistSetId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PlaylistSetName = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PlaylistSets", x => x.PlaylistSetId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PlaylistTracks",
+                columns: table => new
+                {
+                    PlaylistTrackId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TrackName = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
+                    RemoteTrackId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    PlaylistId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PlaylistTracks", x => x.PlaylistTrackId);
+                    table.ForeignKey(
+                        name: "FK_PlaylistTracks_Playlists_PlaylistId",
+                        column: x => x.PlaylistId,
+                        principalTable: "Playlists",
+                        principalColumn: "PlaylistId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -83,26 +119,6 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.CreateTable(
-                name: "PlaylistTracks",
-                columns: table => new
-                {
-                    PlaylistTrackId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    TrackName = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    RemoteTrackId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    PlaylistId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PlaylistTracks", x => x.PlaylistTrackId);
-                    table.ForeignKey(
-                        name: "FK_PlaylistTracks_Playlists_PlaylistId",
-                        column: x => x.PlaylistId,
-                        principalTable: "Playlists",
-                        principalColumn: "PlaylistId",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
             migrationBuilder.CreateIndex(
                 name: "IX_Players_PlayerId",
                 table: "Players",
@@ -114,6 +130,17 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
                 table: "Players",
                 column: "PlaylistSetId",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Playlists_PlaylistId",
+                table: "Playlists",
+                column: "PlaylistId")
+                .Annotation("SqlServer:Clustered", true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Playlists_UserId",
+                table: "Playlists",
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_PlaylistSetPlaylistMappings_PlaylistId",
@@ -132,15 +159,15 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
                 .Annotation("SqlServer:Clustered", true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_PlaylistSets_Owner",
-                table: "PlaylistSets",
-                column: "Owner");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_PlaylistSets_PlaylistSetId",
                 table: "PlaylistSets",
                 column: "PlaylistSetId")
                 .Annotation("SqlServer:Clustered", true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PlaylistSets_UserId",
+                table: "PlaylistSets",
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_PlaylistTracks_PlaylistId",
@@ -152,17 +179,14 @@ namespace Randomizer.Dal.Migrations.SqlServer.Migrations
                 table: "PlaylistTracks",
                 column: "PlaylistTrackId")
                 .Annotation("SqlServer:Clustered", true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Playlists_PlaylistId",
-                table: "Playlists",
-                column: "PlaylistId")
-                .Annotation("SqlServer:Clustered", true);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "DataProtectionKeys");
+
             migrationBuilder.DropTable(
                 name: "Players");
 
