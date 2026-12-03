@@ -171,12 +171,13 @@ internal sealed class Program
 		{
 			c.SwaggerEndpoint("/openapi/v1.json", "Randomizer api");
 		});
-
+		app.UseStaticFiles();
 		app.UseSerilogRequestLogging();
 		app.UseExceptionHandler();
 		app.UseAuthentication();
 		app.UseAuthorization();
 		app.MapControllers();
+		app.MapFallbackToFile("react-app/index.html");
 
 		app.Run();
 	}

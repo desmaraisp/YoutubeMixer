@@ -10,6 +10,10 @@ export default defineConfig({
 			'/api': 'http://localhost:5296',
 		},
 	},
+	build:{
+		outDir: '../Randomizer.Api/wwwroot/react-app',
+		emptyOutDir: true
+	},
 	plugins: [
 		tanstackRouter({
 			target: 'react',
