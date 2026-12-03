@@ -36,7 +36,7 @@ public class YoutubePlaylistsService(YouTubeService youTubeService) : IRemotePla
 	{
 		List<PlaylistItem> res = [];
 		var listRequest = youTubeService.PlaylistItems.List("snippet");
-		listRequest.Id = playlistId;
+		listRequest.PlaylistId = playlistId;
 		listRequest.MaxResults = 50;
 
 		var response = await listRequest.ExecuteAsync(cancellationToken);
