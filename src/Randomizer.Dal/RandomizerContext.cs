@@ -1,10 +1,12 @@
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ValueGeneration;
 
 namespace Randomizer.Dal;
 
-public class RandomizerContext(DbContextOptions<RandomizerContext> options) : DbContext(options)
+public class RandomizerContext(DbContextOptions<RandomizerContext> options) : DbContext(options), IDataProtectionKeyContext
 {
+	public DbSet<DataProtectionKey> DataProtectionKeys { get; set; }
 	public DbSet<Player> Players { get; set; } = null!;
 	public DbSet<Playlist> Playlists { get; set; } = null!;
 	public DbSet<PlaylistSet> PlaylistSets { get; set; } = null!;
