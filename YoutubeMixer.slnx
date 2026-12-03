@@ -4,5 +4,6 @@
     <Project Path="src/Randomizer.Dal.Migrations.Postgresql/Randomizer.Dal.Migrations.Postgresql.csproj" />
     <Project Path="src/Randomizer.Dal.Migrations.SqlServer/Randomizer.Dal.Migrations.SqlServer.csproj" />
     <Project Path="src/Randomizer.Dal/Randomizer.Dal.csproj" />
+    <Project Path="src/Randomizer.Tests/Randomizer.Tests.csproj" />
   </Folder>
 </Solution>
