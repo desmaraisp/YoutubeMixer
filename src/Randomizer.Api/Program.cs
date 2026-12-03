@@ -1,20 +1,20 @@
+using System.Text.Json.Serialization;
 using Duende.AccessTokenManagement;
 using Google.Apis.YouTube.v3;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Http.Json;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Microsoft.OpenApi;
 using Randomizer.Api.Features.Authentication;
+using Randomizer.Api.Features.Database;
 using Randomizer.Api.Features.RemotePlaylistsApi;
 using Randomizer.Api.Features.RemotePlaylistsApi.RemotePlaylistsService;
 using Randomizer.Dal;
 using Serilog;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.OpenApi;
-using System.Text.Json.Serialization;
-using Microsoft.AspNetCore.Http.Json;
-using Randomizer.Api.Features.Database;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.DataProtection;
 
 internal sealed class Program
 {
@@ -73,7 +73,7 @@ internal sealed class Program
 			.ValidateOnStart();
 
 		builder.Services.AddDataProtection()
-    		.PersistKeysToDbContext<RandomizerContext>();
+			.PersistKeysToDbContext<RandomizerContext>();
 
 		builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<IOptions<AuthOptions>>((c, options) =>
 		{

@@ -11,7 +11,7 @@ public class RemotePlaylistsServiceOptions
 	public required string SpotifyClientSecret { get; init; }
 
 	public YoutubeServiceImplementation YoutubeServiceImplementation { get; init; } = YoutubeServiceImplementation.GoogleApi;
-	
+
 	[Required]
 	public required string YoutubeApiKey { get; init; }
 }
