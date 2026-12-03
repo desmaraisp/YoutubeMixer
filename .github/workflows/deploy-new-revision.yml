@@ -38,8 +38,9 @@ jobs:
       run: |
         echo ${{secrets.DOCKER_ACCESS_TOKEN}} | docker login -u ${{secrets.DOCKER_USERNAME}} --password-stdin
 
-        docker build -t $FULL_TAG -t docker.io/desmaraisp/youtube-randomizer:latest ./next-app/
-        docker push docker.io/desmaraisp/youtube-randomizer --all-tags
+        docker build -t $FULL_TAG -t docker.io/desmaraisp/youtube-randomizer:latest -file ./src/Randomizer.Api/Dockerfile .
+        docker push docker.io/desmaraisp/youtube-
+					randomizer --all-tags
 
     - name: Apply Supabase migrations
       run: |
@@ -53,8 +54,6 @@ jobs:
         TF_VAR_DATABASE_URL: "${{secrets.SUPABASE_DB_URI}}"
         TF_VAR_SPOTIFY_CLIENT_ID: "${{secrets.SPOTIFY_CLIENT_ID}}"
         TF_VAR_SPOTIFY_CLIENT_SECRET: "${{secrets.SPOTIFY_CLIENT_SECRET}}"
-        TF_VAR_PUBLIC_SUPABASE_URL: "${{vars.SUPABASE_URL}}"
-        TF_VAR_PUBLIC_SUPABASE_ANON_KEY: "${{vars.SUPABASE_ANON_KEY}}"
       run: |
         terraform -chdir=terraform init
         terraform -chdir=terraform apply -auto-approve
