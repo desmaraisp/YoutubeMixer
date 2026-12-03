@@ -31,7 +31,13 @@ internal sealed class Program
 					.AddScoped<YoutubePlaylistsService>()
 					.AddScoped<SpotifyPlaylistsService>()
 					.AddScoped<IRemotePlaylistsServiceResolver, RemotePlaylistsServiceResolver>()
-					.AddSingleton<YouTubeService>();
+					.AddScoped((sp) =>
+					{
+						return new YouTubeService(new Google.Apis.Services.BaseClientService.Initializer
+						{
+							ApiKey = sp.GetRequiredService<IOptions<RemotePlaylistsServiceOptions>>().Value.YoutubeApiKey
+						});
+					});
 
 		builder.Services.AddOptions<RemotePlaylistsServiceOptions>()
 					.BindConfiguration("RemotePlaylistsService")
