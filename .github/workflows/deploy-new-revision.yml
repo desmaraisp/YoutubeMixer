@@ -41,7 +41,7 @@ jobs:
       env:
         FULL_TAG: ghcr.io/desmaraisp/randomizer:${{ github.event.release.tag_name }}
       run: |
-        docker build -t $FULL_TAG -t ghcr.io/desmaraisp/randomizer:latest -file ./src/Randomizer.Api/Dockerfile .
+        docker build -t $FULL_TAG -t ghcr.io/desmaraisp/randomizer:latest --file ./src/Randomizer.Api/Dockerfile .
         docker push ghcr.io/desmaraisp/randomizer --all-tags
 
     # - name: Deploy TF infra
