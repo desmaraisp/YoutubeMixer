@@ -14,6 +14,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Http.Json;
 using Randomizer.Api.Features.Database;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 
 internal sealed class Program
 {
@@ -70,6 +71,9 @@ internal sealed class Program
 			.BindConfiguration("Authentication")
 			.ValidateDataAnnotations()
 			.ValidateOnStart();
+
+		builder.Services.AddDataProtection()
+    		.PersistKeysToDbContext<RandomizerContext>();
 
 		builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<IOptions<AuthOptions>>((c, options) =>
 		{

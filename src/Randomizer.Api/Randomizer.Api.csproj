@@ -2,13 +2,12 @@
 
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
-		<AnalysisMode>Recommended</AnalysisMode>
+		<PublishReadyToRun>true</PublishReadyToRun>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<AnalysisMode>Recommended</AnalysisMode>
-		<InvariantGlobalization>true</InvariantGlobalization>
-	  <UserSecretsId>6ea9ac98-967d-4827-b66f-09d64f44cd09</UserSecretsId>
-  </PropertyGroup>
+		<UserSecretsId>6ea9ac98-967d-4827-b66f-09d64f44cd09</UserSecretsId>
+	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Duende.AccessTokenManagement" Version="4.3.0" />
