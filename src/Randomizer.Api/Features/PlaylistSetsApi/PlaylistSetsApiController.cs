@@ -40,7 +40,7 @@ public class PlaylistSetsApiController(RandomizerContext dbContext) : Controller
 						.Select(playlistSetProjection)
 						.SingleOrDefaultAsync(HttpContext.RequestAborted);
 
-		if(res == null)
+		if (res == null)
 		{
 			return NotFound();
 		}

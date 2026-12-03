@@ -5,6 +5,7 @@
 		<PublishReadyToRun>true</PublishReadyToRun>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 		<AnalysisMode>Recommended</AnalysisMode>
 		<UserSecretsId>6ea9ac98-967d-4827-b66f-09d64f44cd09</UserSecretsId>
 	</PropertyGroup>

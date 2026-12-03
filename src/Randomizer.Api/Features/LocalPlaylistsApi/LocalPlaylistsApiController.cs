@@ -42,7 +42,7 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 	public async Task<IActionResult> DeleteLocalPlaylist([FromRoute] string userId, [FromRoute] Guid playlistId)
 	{
 		var res = await dbContext.Playlists.Where(x => x.UserId == userId && x.PlaylistId == playlistId).ExecuteDeleteAsync(HttpContext.RequestAborted);
-		if(res > 0)
+		if (res > 0)
 		{
 			return NoContent();
 		}
@@ -65,7 +65,7 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 			UserId = userId,
 			PlaylistTracks = payload.Tracks.ConvertAll(x => new PlaylistTrack
 			{
-				RemoteTrackId  =x.RemoteTrackId,
+				RemoteTrackId = x.RemoteTrackId,
 				TrackName = x.TrackName,
 			})
 		});
@@ -82,11 +82,11 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 	public async Task<IActionResult> UpdateLocalPlaylist([FromRoute] string userId, [FromRoute] Guid playlistId, [FromBody] UpdateLocalPlaylistApiModel payload)
 	{
 		var res = await dbContext.Playlists.Include(x => x.PlaylistTracks).Where(x => x.UserId == userId && x.PlaylistId == playlistId).SingleOrDefaultAsync(HttpContext.RequestAborted);
-		if(res == null)
+		if (res == null)
 		{
 			return NotFound();
 		}
-		
+
 		res.PlaylistName = payload.PlaylistName;
 		res.PlaylistTracks = payload.Tracks.ConvertAll(x => new PlaylistTrack
 		{
