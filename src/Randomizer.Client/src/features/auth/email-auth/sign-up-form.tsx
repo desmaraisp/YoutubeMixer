@@ -36,7 +36,7 @@ export function EmailSignUp() {
 		}
 
 		catch (e) {
-			if (e instanceof FirebaseError && e.code === "auth/user-not-found") {
+			if (e instanceof FirebaseError && (e.code === "auth/user-not-found" || e.code === "auth/email-already-in-use")) {
 				form.setFieldError('email', 'Invalid email')
 				return
 			}

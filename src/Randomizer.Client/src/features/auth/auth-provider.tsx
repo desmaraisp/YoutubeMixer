@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, type User } from "@firebase/auth";
 import { auth } from "./firebase-auth";
 import { flushSync } from "react-dom";
@@ -6,7 +6,8 @@ import { flushSync } from "react-dom";
 
 type AuthContextValue = {
 	user: User | null,
-	isInitialLoading: boolean
+	isInitialLoading: boolean,
+	reload: () => void
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -27,5 +28,12 @@ export function AuthProviderContext({ children }: { children: React.ReactNode })
 		return unsubscribe;
 	}, []);
 
-	return <AuthContext.Provider value={{ user, isInitialLoading }}>{children}</AuthContext.Provider>;
+	const reload = useCallback(async () => {
+		if (!auth.currentUser){
+			return;
+		}
+		setUser({...auth.currentUser});
+	}, [])
+
+	return <AuthContext.Provider value={{ user, isInitialLoading, reload }}>{children}</AuthContext.Provider>;
 };
