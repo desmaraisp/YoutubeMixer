@@ -26,7 +26,7 @@ jobs:
       shell: pwsh
       run: |
         dotnet tool restore
-        $version = (dotnet dotnet-gitversion | ConvertFrom-Json).MajorMinorPatch
+        $version = (dotnet dotnet-gitversion | ConvertFrom-Json).SemVer
         Write-Output "version=$($version)" >> $Env:GITHUB_OUTPUT
 
     - name: Run backend unit tests
@@ -95,7 +95,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         gh release create "v$version" \
-          --generate-notes --verify-tag \
+          --generate-notes \
           "artifacts/randomizer.$version.efbundle" \
           "artifacts/randomizer.migrations.$version.sql"
 
