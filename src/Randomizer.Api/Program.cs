@@ -87,13 +87,23 @@ internal sealed class Program
 			.AddJwtBearer(JwtBearerDefaults.AuthenticationScheme);
 
 		builder.Services.AddAuthorizationBuilder()
+				.AddDefaultPolicy(
+					"default",
+					policy => 
+					{
+						policy.RequireAuthenticatedUser();
+						policy.Requirements.Add(new VerifiedEmailRequirement());
+					}
+				)
 				.AddPolicy(
 					RouteUserIdAuthorizationHandler.RouteUserIdPolicyName,
-					policy => policy
-						.RequireAuthenticatedUser()
-						.Requirements.Add(new RouteUserIdAuthorizationRequirement())
-				);
-		builder.Services.AddSingleton<IAuthorizationHandler, RouteUserIdAuthorizationHandler>();
+					policy =>
+					{
+						policy.RequireAuthenticatedUser();
+						policy.Requirements.Add(new VerifiedEmailRequirement());
+						policy.Requirements.Add(new RouteUserIdAuthorizationRequirement());
+					});
+		builder.Services.AddSingleton<IAuthorizationHandler, RouteUserIdAuthorizationHandler>().AddSingleton<IAuthorizationHandler, VerifiedEmailHandler>();
 
 
 		builder.Services.AddOptions<DatabaseOptions>()
@@ -167,7 +177,6 @@ internal sealed class Program
 		builder.Services.AddAuthorization();
 
 		var app = builder.Build();
-		app.Services.CreateScope().ServiceProvider.GetRequiredService<RandomizerContext>().Database.EnsureCreated();
 
 		app.MapHealthChecks("/health");
 		app.MapOpenApi();

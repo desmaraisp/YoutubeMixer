@@ -4,8 +4,8 @@ namespace Randomizer.Api.Features.Authentication;
 
 public static class ClaimsPrincipalExtensions
 {
-	public static string GetUserId(this ClaimsPrincipal user)
+	public static string? GetUserId(this ClaimsPrincipal user)
 	{
-		return user.Identities.First().Claims.Single(x => x.Type == ClaimTypes.NameIdentifier).Value;
+		return user.Identities.FirstOrDefault()?.Claims.Single(x => x.Type == ClaimTypes.NameIdentifier).Value;
 	}
 }
