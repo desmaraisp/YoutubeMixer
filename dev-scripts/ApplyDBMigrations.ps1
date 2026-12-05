@@ -1,0 +1,1 @@
+dotnet ef database update --project ./src/Randomizer.Api/Randomizer.Api.csproj
