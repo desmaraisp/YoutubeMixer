@@ -39,10 +39,11 @@ jobs:
         npm run build
 
     - name: Generate migration artifacts
+      shell: pwsh
       env:
         version: ${{steps.version.outputs.version}}
       run: |
-        ./dev-scripts/GenerateMigrationArtifacts.ps1 -Version $version
+        ./dev-scripts/GenerateMigrationArtifacts.ps1 -Version $env:version
 
     - name: Build docker images
       env:
@@ -85,7 +86,7 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
 
     - name: push docker image
-      run: 
+      run: |
         docker load < artifacts/randomizer.tar.gz
         docker push ghcr.io/desmaraisp/randomizer --all-tags
 
