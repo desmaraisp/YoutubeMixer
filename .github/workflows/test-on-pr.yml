@@ -20,6 +20,13 @@ jobs:
     - name: Run backend unit tests
       run: dotnet test
 
+    - name: Generate idempotent migration script
+      shell: pwsh
+      run: |
+        ./dev-scripts/GenerateMigrationArtifacts.ps1 -Version 0.0.1
+        Write-Host "The following migration script will be generated when merging this PR"
+        Get-content "./artifacts/randomizer.migrations.0.0.1.sql"
+
     - name: Check frontend build
       run: |
         cd ./src/Randomizer.Client
